@@ -187,7 +187,7 @@ or watch it with admin tools (Vanish and RCON).
 - Plugin authors, listed in [oxide/plugins/README.md](oxide/plugins/README.md). Each plugin keeps its own license.
 - Rust is made by [Facepunch Studios](https://facepunch.com). This project is not affiliated with them.
 
-Our own files are under the [MIT license](LICENSE).
+Our own files are under the [MIT license](LICENSE). Third-party files: [THIRD-PARTY.md](THIRD-PARTY.md).
 
 <p align="right"><a href="#contents">⬆️ Contents</a></p>
 
@@ -351,6 +351,6 @@ LinuxGSM хранит 4 последних бэкапа внутри `data/` (т
 - Авторы плагинов, список в [oxide/plugins/README.md](oxide/plugins/README.md). У каждого плагина своя лицензия.
 - Rust делает [Facepunch Studios](https://facepunch.com). Этот проект с ними не связан.
 
-Наши собственные файлы под [лицензией MIT](LICENSE).
+Наши собственные файлы под [лицензией MIT](LICENSE). Сторонние файлы: [THIRD-PARTY.md](THIRD-PARTY.md).
 
 <p align="right"><a href="#contents">⬆️ К содержанию</a></p>
