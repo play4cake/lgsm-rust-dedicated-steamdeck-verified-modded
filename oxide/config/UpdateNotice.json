@@ -1,0 +1,16 @@
+{
+  "Only Notify Admin": false,
+  "Enable Discord Notifications": false,
+  "Discord role id to mention (0 = no mention)": 0,
+  "Discord Webhook URL": "",
+  "Enable GUI Notifications (Needs GUIAnnouncements)": true,
+  "Enable Chat Notifications": true,
+  "GUI Notifications Tint Color": "Purple",
+  "GUI Notifications Text Color": "Yellow",
+  "Enable Server Version Notifications": true,
+  "Enable DevBlog Notifications": true,
+  "Enable Client Version Notifications": true,
+  "Enable Staging Version Notifications": true,
+  "Enable UMod Version Notifications": true,
+  "Enable Carbon Version Notifications": true
+}

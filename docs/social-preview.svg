@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+<defs>
+  <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#3a2a20"/><stop offset="0.5" stop-color="#2a1f19"/><stop offset="1" stop-color="#1a1411"/>
+  </linearGradient>
+  <radialGradient id="rust1" cx="0.15" cy="0.2" r="0.6"><stop offset="0" stop-color="#b4532a" stop-opacity="0.55"/><stop offset="1" stop-color="#b4532a" stop-opacity="0"/></radialGradient>
+  <radialGradient id="rust2" cx="0.85" cy="0.9" r="0.5"><stop offset="0" stop-color="#8a3b1c" stop-opacity="0.6"/><stop offset="1" stop-color="#8a3b1c" stop-opacity="0"/></radialGradient>
+  <radialGradient id="rivet" cx="0.35" cy="0.35" r="0.7"><stop offset="0" stop-color="#d9a37a"/><stop offset="0.6" stop-color="#7a4528"/><stop offset="1" stop-color="#2b1a12"/></radialGradient>
+  <pattern id="stripes" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <rect width="20" height="40" fill="#e0782f"/><rect x="20" width="20" height="40" fill="#1c1410"/>
+  </pattern>
+  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 0.45  0 0 0 0 0.25  0 0 0 0 0.12  0 0 0 0.35 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+  <filter id="blot"><feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="3"/><feColorMatrix values="0 0 0 0 0.62  0 0 0 0 0.27  0 0 0 0 0.1  0 0 0 1.4 -0.55"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+</defs>
+<rect width="1280" height="640" fill="url(#metal)"/>
+<rect width="1280" height="640" fill="#000" filter="url(#blot)"/>
+<rect width="1280" height="640" fill="url(#rust1)"/><rect width="1280" height="640" fill="url(#rust2)"/>
+<rect width="1280" height="640" fill="#000" filter="url(#grain)"/>
+<rect x="0" y="614" width="1280" height="26" fill="url(#stripes)" opacity="0.9"/>
+<rect x="0" y="0" width="1280" height="10" fill="url(#stripes)" opacity="0.9"/>
+<circle cx="30" cy="30" r="10" fill="url(#rivet)"/><circle cx="1250" cy="30" r="10" fill="url(#rivet)"/><circle cx="30" cy="594" r="10" fill="url(#rivet)"/><circle cx="1250" cy="594" r="10" fill="url(#rivet)"/>
+<g transform="translate(640.0,307.5)" text-anchor="middle" font-family="DejaVu Sans Condensed, DejaVu Sans, Noto Sans, sans-serif">
+  <text y="0" font-size="92" font-weight="bold" letter-spacing="7" fill="#1a0f0a" opacity="0.6" transform="translate(4,5)">Rust dedicated server</text>
+  <text y="0" font-size="92" font-weight="bold" letter-spacing="7" fill="#e8893f">Rust dedicated server</text>
+  <text y="72" font-size="37" letter-spacing="5" fill="#e9d6c4">LinuxGSM · Docker · Podman</text>
+  <text y="125" font-size="27" letter-spacing="2" fill="#c9a98f">🎮 Steam Deck friendly   🧟 night zombies   🏚️ raid bases   📦 bigger stacks</text>
+</g>
+</svg>

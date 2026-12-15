@@ -1,0 +1,46 @@
+{
+  "Config": {
+    "Plugin - Enabled": true,
+    "Show Default Food": true,
+    "Default Raw Food": "chicken.raw",
+    "Default Cooked Food": "chicken.cooked",
+    "Default Burnt Food": "chicken.burned",
+    "Default Spoiled Food": "chicken.spoiled",
+    "Raw Food List": [
+      "bearmeat",
+      "chicken.raw",
+      "deermeat.raw",
+      "fish.raw",
+      "fish.minnows",
+      "fish.troutsmall",
+      "horsemeat.raw",
+      "humanmeat.raw",
+      "meat.boar",
+      "wolfmeat.raw"
+    ],
+    "Cooked Food List": [
+      "bearmeat.cooked",
+      "chicken.cooked",
+      "deermeat.cooked",
+      "fish.cooked",
+      "horsemeat.cooked",
+      "humanmeat.cooked",
+      "meat.pork.cooked",
+      "wolfmeat.cooked"
+    ],
+    "Burnt Food List": [
+      "bearmeat.burned",
+      "chicken.burned",
+      "deermeat.burned",
+      "horsemeat.burned",
+      "humanmeat.burned",
+      "meat.pork.burned",
+      "wolfmeat.burned"
+    ],
+    "Spoiled Food List": [
+      "chicken.spoiled",
+      "humanmeat.spoiled",
+      "wolfmeat.spoiled"
+    ]
+  }
+}

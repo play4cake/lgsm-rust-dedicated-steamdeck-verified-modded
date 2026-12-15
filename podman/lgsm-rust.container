@@ -1,0 +1,35 @@
+# Rust dedicated server (LinuxGSM) as a Podman Quadlet unit.
+# setup.sh --podman renders this file with your .env values and installs it to
+# /etc/containers/systemd/. Or copy it by hand and replace the @VALUES@.
+[Unit]
+Description=LinuxGSM Rust dedicated server
+Wants=network-online.target
+After=network-online.target
+
+[Container]
+ContainerName=@CONTAINER_NAME@
+Image=@IMAGE@
+AutoUpdate=registry
+Environment=TZ=@TZ@
+PublishPort=@GAME_PORT@:@GAME_PORT@/udp
+PublishPort=@QUERY_PORT@:@QUERY_PORT@/udp
+PublishPort=@RCON_PORT@:@RCON_PORT@/tcp
+PublishPort=@APP_PORT@:@APP_PORT@/tcp
+Volume=@DATA_DIR@:/data:Z
+# The image's own healthcheck can hang on the Steam query.
+# This one only checks that RustDedicated is running and is not a zombie.
+HealthCmd=pgrep -f '[R]ustDedicated' | xargs -r ps -o stat= -p | grep -qv Z
+HealthInterval=90s
+HealthTimeout=10s
+HealthRetries=4
+HealthStartPeriod=60m
+Notify=healthy
+StopTimeout=120
+
+[Service]
+Restart=always
+# first start downloads about 10 GB before the server is healthy
+TimeoutStartSec=3600
+
+[Install]
+WantedBy=multi-user.target

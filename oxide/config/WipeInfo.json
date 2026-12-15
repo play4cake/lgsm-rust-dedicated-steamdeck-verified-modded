@@ -1,0 +1,6 @@
+{
+  "Announce on join": true,
+  "Announce on timer": true,
+  "Announce timer": 5,
+  "Date format": "dd/MM/yyyy"
+}

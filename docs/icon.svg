@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<defs>
+  <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#3a2a20"/><stop offset="0.5" stop-color="#2a1f19"/><stop offset="1" stop-color="#1a1411"/>
+  </linearGradient>
+  <radialGradient id="rust1" cx="0.15" cy="0.2" r="0.6"><stop offset="0" stop-color="#b4532a" stop-opacity="0.55"/><stop offset="1" stop-color="#b4532a" stop-opacity="0"/></radialGradient>
+  <radialGradient id="rust2" cx="0.85" cy="0.9" r="0.5"><stop offset="0" stop-color="#8a3b1c" stop-opacity="0.6"/><stop offset="1" stop-color="#8a3b1c" stop-opacity="0"/></radialGradient>
+  <radialGradient id="rivet" cx="0.35" cy="0.35" r="0.7"><stop offset="0" stop-color="#d9a37a"/><stop offset="0.6" stop-color="#7a4528"/><stop offset="1" stop-color="#2b1a12"/></radialGradient>
+  <pattern id="stripes" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <rect width="20" height="40" fill="#e0782f"/><rect x="20" width="20" height="40" fill="#1c1410"/>
+  </pattern>
+  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 0.45  0 0 0 0 0.25  0 0 0 0 0.12  0 0 0 0.35 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+  <filter id="blot"><feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="3"/><feColorMatrix values="0 0 0 0 0.62  0 0 0 0 0.27  0 0 0 0 0.1  0 0 0 1.4 -0.55"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+</defs>
+<clipPath id="c"><rect width="256" height="256" rx="36"/></clipPath>
+<g clip-path="url(#c)"><rect width="256" height="256" fill="url(#metal)"/>
+<rect width="256" height="256" fill="#000" filter="url(#blot)"/>
+<rect width="256" height="256" fill="url(#rust1)"/><rect width="256" height="256" fill="url(#rust2)"/>
+<rect width="256" height="256" fill="#000" filter="url(#grain)"/>
+<rect x="0" y="214" width="256" height="42" fill="url(#stripes)"/>
+<circle cx="24" cy="24" r="9" fill="url(#rivet)"/><circle cx="232" cy="24" r="9" fill="url(#rivet)"/><circle cx="24" cy="190" r="9" fill="url(#rivet)"/><circle cx="232" cy="190" r="9" fill="url(#rivet)"/>
+<g transform="translate(128,118)">
+  <circle r="62" fill="none" stroke="#e8893f" stroke-width="14" stroke-dasharray="22 10"/>
+  <circle r="40" fill="#2a1f19" stroke="#c46a2c" stroke-width="6"/>
+  <path d="M-16 -18 L16 -18 L16 -6 L4 -6 L4 22 L-4 22 L-4 -6 L-16 -6 Z" fill="#e9d6c4"/>
+</g></g>
+</svg>

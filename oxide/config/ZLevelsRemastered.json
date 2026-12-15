@@ -1,0 +1,203 @@
+{
+  "CUI": {
+    "Bounds": {
+      "Width Left": "0.725",
+      "Width Right": "0.83",
+      "Height Lower": "0.02",
+      "Height Upper": "0.1225"
+    },
+    "Xp Bar Colors": {
+      "ACQUIRE": "1 0.5 0 0.5",
+      "CRAFTING": "1 0.5 0 0.5",
+      "MINING": "1 0.5 0 0.5",
+      "SKINNING": "1 0.5 0 0.5",
+      "WOODCUTTING": "1 0.5 0 0.5"
+    },
+    "Bounds Background": "0.1 0.1 0.1 0.1",
+    "CUI Enabled": true,
+    "Font Color": "0.74 0.76 0.78 1",
+    "FontSize Bar": 11,
+    "FontSize Level": 11,
+    "FontSize Percent": 11,
+    "Text Shadow Enabled": true,
+    "Xp Bar Background": "0.2 0.2 0.2 0.2"
+  },
+  "Functions": {
+    "Collectible Entities": {
+      "diesel_collectable": true,
+      "sulfur-collectable": true,
+      "wood-collectable": true,
+      "potato-collectable": true,
+      "berry-blue-collectable": true,
+      "berry-green-collectable": true,
+      "berry-red-collectable": true,
+      "berry-white-collectable": true,
+      "berry-yellow-collectable": true,
+      "pumpkin-collectable": true,
+      "corn-collectable": true,
+      "stone-collectable": true,
+      "metal-collectable": true,
+      "hemp-collectable": true,
+      "mushroom-cluster-5": true,
+      "mushroom-cluster-6": true,
+      "halloween-wood-collectable": true,
+      "halloween-sulfur-collectible": true,
+      "halloween-stone-collectable": true,
+      "halloween-metal-collectable": true,
+      "halloween-bone-collectable": true,
+      "berry-black-collectable": true
+    },
+    "Enable Collectible Pickup": true,
+    "Enable Crop Gather": true,
+    "Enable Wood Gather": true,
+    "Enable Stone Ore Gather": true,
+    "Enable Sulfur Ore Gather": true,
+    "Enable Metal Gather": true,
+    "Enable HQM Gather": true,
+    "Allow Mining Multiplier On Gibs": true
+  },
+  "Generic": {
+    "Enable Level Up Broadcast": false,
+    "Enable Permission": false,
+    "Chainsaw On Gather Permission": "zlevelsremastered.chainsaw.allowed",
+    "Jackhammer On Gather Permission": "zlevelsremastered.jackhammer.allowed",
+    "Weapons On Gather Permission": "zlevelsremastered.weapons.blocked",
+    "gameProtocol": 2556,
+    "Penalty Minutes": 10,
+    "Penalty Minutes (Suicide)": 10,
+    "Penalty On Death": true,
+    "Penalty On Suicide": true,
+    "Permission Name": "zlevelsremastered.use",
+    "Permission Name XP": "zlevelsremastered.noxploss",
+    "Permission Name No Wipes": "zlevelsremastered.nowipes",
+    "Player CUI Default Enabled": true,
+    "Player Plugin Default Enabled": true,
+    "Plugin Prefix": "<color=orange>ZLevels</color>: ",
+    "SteamID Icon": 0,
+    "Wipe Data OnNewSave": true
+  },
+  "Night Bonus": {
+    "Points Per Hit At Night": {
+      "ACQUIRE": 3.0,
+      "MINING": 3.0,
+      "SKINNING": 3.0,
+      "WOODCUTTING": 3.0
+    },
+    "Points Per PowerTool At Night": {
+      "MINING": 3.0,
+      "WOODCUTTING": 3.0
+    },
+    "Resource Per Level Multiplier At Night": {
+      "ACQUIRE": 3.0,
+      "MINING": 3.0,
+      "SKINNING": 3.0,
+      "WOODCUTTING": 3.0
+    },
+    "Enable Night Bonus": true,
+    "Broadcast Enabled Bonus": false,
+    "Log Enabled Bonus Console": false
+  },
+  "Settings": {
+    "Crafting Details": {
+      "Require Inventory Slots": false,
+      "Time Spent": 1.0,
+      "XP Per Time Spent": 2.0,
+      "Percent Faster Per Level": 2.0,
+      "Require Permission For Instant Bulk Craft": false,
+      "Instant Bulk Craft Permission Does Not Require Max Level": false,
+      "Permission For Instant Bulk Crafting At Max Level": "zlevelsremastered.crafting.instantbulk"
+    },
+    "Default Resource Multiplier": {
+      "ACQUIRE": 1.0,
+      "MINING": 1.0,
+      "SKINNING": 1.0,
+      "WOODCUTTING": 1.0
+    },
+    "Level Caps": {
+      "ACQUIRE": 33.0,
+      "CRAFTING": 33.0,
+      "MINING": 33.0,
+      "SKINNING": 33.0,
+      "WOODCUTTING": 33.0
+    },
+    "Percent Lost On Death": {
+      "ACQUIRE": 25.0,
+      "CRAFTING": 25.0,
+      "MINING": 25.0,
+      "SKINNING": 25.0,
+      "WOODCUTTING": 25.0
+    },
+    "Percent Lost On Suicide": {
+      "ACQUIRE": 9.0,
+      "CRAFTING": 9.0,
+      "MINING": 9.0,
+      "SKINNING": 9.0,
+      "WOODCUTTING": 9.0
+    },
+    "No Penalty Zones": [
+      "adminzone1",
+      "999999"
+    ],
+    "Points Per Hit": {
+      "ACQUIRE": 25.0,
+      "MINING": 25.0,
+      "SKINNING": 25.0,
+      "WOODCUTTING": 25.0
+    },
+    "Points Per Power Tool": {
+      "MINING": 25.0,
+      "WOODCUTTING": 25.0
+    },
+    "Resource Per Level Multiplier": {
+      "ACQUIRE": 2.0,
+      "MINING": 2.0,
+      "SKINNING": 2.0,
+      "WOODCUTTING": 2.0
+    },
+    "Skill Colors": {
+      "ACQUIRE": "#f7f9f9",
+      "CRAFTING": "#f7f9f9",
+      "MINING": "#f7f9f9",
+      "SKINNING": "#f7f9f9",
+      "WOODCUTTING": "#f7f9f9"
+    },
+    "Starting Stats": {
+      "Acquire Level": 1.0,
+      "Acquire Points": 15.0,
+      "Crafting Level": 1.0,
+      "Crafting Points": 15.0,
+      "Mining Level": 1.0,
+      "Mining Points": 15.0,
+      "Skinning Level": 1.0,
+      "Skinning Points": 15.0,
+      "Woodcutting Level": 1.0,
+      "Woodcutting Points": 15.0,
+      "XP Multiplier": 100.0
+    },
+    "Use Mining Skill When Picking Up Stones And Ore": true,
+    "Use Acquire Skill When Picking Up Wood": true
+  },
+  "Level Up Rewards (Reward * Level = Amount)": {
+    "Economics Money": {
+      "Acquire": 0.0,
+      "Crafting": 0.0,
+      "Mining": 0.0,
+      "Skinning": 0.0,
+      "Woodcutting": 0.0
+    },
+    "ServerRewards Points": {
+      "Acquire": 0.0,
+      "Crafting": 0.0,
+      "Mining": 0.0,
+      "Skinning": 0.0,
+      "Woodcutting": 0.0
+    },
+    "SkillTree XP": {
+      "Acquire": 0.0,
+      "Crafting": 0.0,
+      "Mining": 0.0,
+      "Skinning": 0.0,
+      "Woodcutting": 0.0
+    }
+  }
+}

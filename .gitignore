@@ -1,0 +1,4 @@
+# real settings and server data stay local
+.env
+data/
+podman/*.rendered.container

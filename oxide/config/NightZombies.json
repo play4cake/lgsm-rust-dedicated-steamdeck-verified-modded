@@ -1,0 +1,40 @@
+{
+  "Spawn Settings": {
+    "Always Spawned": false,
+    "Spawn Time": 15.5,
+    "Destroy Time": 3.5,
+    "Spawn near players": false,
+    "Min pop for near player spawn": 1,
+    "Min distance from player": 45.0,
+    "Max distance from player": 120.0,
+    "Zombie Settings": {
+      "Display Name": "Scarecrow",
+      "Scarecrow Population (total amount)": 750,
+      "Scarecrow Health": 120.0,
+      "Scarecrow Kits": []
+    },
+    "Chance Settings": {
+      "Chance per cycle": 100.0,
+      "Days betewen spawn": 1
+    }
+  },
+  "Destroy Settings": {
+    "Leave Corpse, when destroyed": true,
+    "Leave Corpse, when killed by player": true,
+    "Spawn Loot": false,
+    "Half bodybag despawn time": true
+  },
+  "Behaviour Settings": {
+    "Attack sleeping players": true,
+    "Zombies attacked by outpost sentries": true,
+    "Throw Grenades": true,
+    "Ignore Human NPCs": false,
+    "Ignored entities (full entity shortname)": [
+      "scientistjunkpile.prefab",
+      "scarecrow.prefab"
+    ]
+  },
+  "Broadcast Settings": {
+    "Broadcast spawn amount": true
+  }
+}

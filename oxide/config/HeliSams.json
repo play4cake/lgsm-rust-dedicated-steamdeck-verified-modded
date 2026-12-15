@@ -1,0 +1,26 @@
+{
+  "NPC CH47 Helicopter": {
+    "Can be targeted by static Sam Sites": true,
+    "Targeting range": 175.0,
+    "Rocket speed multiplier": 1.0,
+    "Rocket damage multiplier": 4.0,
+    "Seconds between rocket bursts": 5.0
+  },
+  "Player CH47 Helicopter": {
+    "Check cupboard auth": true,
+    "Can be targeted by static Sam Sites": true,
+    "Targeting range": 150.0,
+    "Rocket speed multiplier": 1.0,
+    "Rocket damage multiplier": 2.0,
+    "Seconds between rocket bursts": 5.0
+  },
+  "Patrol Helicopter": {
+    "Can be targeted by static Sam Sites": true,
+    "Targeting range": 175.0,
+    "Rocket speed multiplier": 1.5,
+    "Rocket damage multiplier": 4.0,
+    "Seconds between rocket bursts": 5.0
+  },
+  "Debug rocket prediction": false,
+  "Debug rocket damage": false
+}

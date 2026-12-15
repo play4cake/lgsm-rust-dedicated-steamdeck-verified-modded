@@ -1,0 +1,89 @@
+##################################
+####### Instance Settings ########
+##################################
+# LinuxGSM instance config for Rust (rustserver).
+# setup.sh renders this file into data/config-lgsm/rustserver/rustserver.cfg.
+# Values in @AT_SIGNS@ come from .env. Values in ${curly} are LinuxGSM variables, leave them as they are.
+## Predefined Parameters | https://docs.linuxgsm.com/configuration/start-parameters
+ip="@SERVER_IP@"
+# Display IP | https://docs.linuxgsm.com/alerts#display-ip
+displayip="@DISPLAY_IP@"
+## Game port (UDP)
+port="@GAME_PORT@"
+## RCON port (TCP)
+rconport="@RCON_PORT@"
+## Rust+ companion app port (TCP). The server must reach companion-rust.facepunch.com.
+appport="@APP_PORT@"
+## Query port (UDP). Needed to show up in the in-game server browser.
+queryport="@QUERY_PORT@"
+## RCON password
+rconpassword="@RCON_PASSWORD@"
+# Facepunch web panel, RustAdmin desktop and RustAdmin Online = 1, Rusty = 0
+rconweb="1"
+# Server name in the server browser
+servername="@SERVER_NAME@"
+# vanilla, softcore | https://wiki.facepunch.com/rust/server-gamemodes
+gamemode="@GAMEMODE@"
+# Procedural Map, Barren, HapisIsland, SavasIsland
+serverlevel="@SERVER_LEVEL@"
+# Custom map URL (+server.levelurl), empty = off
+customlevelurl=""
+# Map seed and salt (same values = same map)
+seed="@SEED@"
+salt="@SALT@"
+# More players need a faster CPU
+maxplayers="@MAX_PLAYERS@"
+# Map size in meters, 1000-6000 (default 3000)
+worldsize="@WORLD_SIZE@"
+# Auto-save interval, seconds
+saveinterval="@SAVE_INTERVAL@"
+# Server tick rate, 15-100 (default 30). 10 is lower than default and keeps CPU use down.
+tickrate="@TICKRATE@"
+# Server FPS limit
+fps="@FPS@"
+# Easy Anti-Cheat: 1 = on, 0 = off. Off lets Steam Deck / Linux / Proton players join.
+eac="@EAC@"
+# Valve Anti-Cheat: 1 = on, 0 = off
+secure="@SECURE@"
+# Text chat: 1 = on, 0 = off
+chat="1"
+# Seconds until dropped items despawn (default 180)
+despawn="@DESPAWN@"
+# Server-side antihack: 1 = on, 0 = off
+antihack="@ANTIHACK@"
+# Network encryption: 1 = on, 0 = off
+encryption="@ENCRYPTION@"
+# PvE mode: 1 = on, 0 = off
+pve="@PVE@"
+# Seconds to hack a locked crate (default 900)
+hackablelockedcrate="@HACKABLE_CRATE_SECONDS@"
+# Server browser tags | https://wiki.facepunch.com/rust/server-browser-tags
+tags="@TAGS@"
+## Server Parameters | https://docs.linuxgsm.com/configuration/start-parameters#additional-parameters
+startparameters="-batchmode +app.listenip ${ip} +app.port ${appport} +server.ip ${ip} +server.port ${port} +server.queryport ${queryport} +antihack.enabled ${antihack} +server.encryption ${encryption} +server.pve ${pve} +server.itemdespawn ${despawn} +fps.limit ${fps} +server.eac ${eac} +server.secure ${secure} +chat.enabled ${chat} +server.tickrate ${tickrate} +hackablelockedcrate.requiredhackseconds ${hackablelockedcrate} +server.hostname \"${servername}\" +server.identity \"${selfname}\" +server.gamemode ${gamemode} +server.level \"${serverlevel}\" +server.seed ${seed} +server.salt ${salt} +server.maxplayers ${maxplayers} +server.worldsize ${worldsize} +server.saveinterval ${saveinterval} +rcon.web ${rconweb} +rcon.ip ${ip} +rcon.port ${rconport} +rcon.password \"${rconpassword}\" +server.tags ${tags} -logfile ${gamelog}"
+
+#### LinuxGSM Settings ####
+## LinuxGSM Stats | https://docs.linuxgsm.com/configuration/linuxgsm-stats
+stats="off"
+## Notification Alerts | https://docs.linuxgsm.com/alerts
+postalert="off"
+statusalert="off"
+## Updating | https://docs.linuxgsm.com/commands/update
+updateonstart="on"
+## Backup | https://docs.linuxgsm.com/commands/backup
+maxbackups="4"
+maxbackupdays="30"
+stoponbackup="on"
+## Logging | https://docs.linuxgsm.com/features/logging
+consolelogging="on"
+logdays="7"
+## Monitor | https://docs.linuxgsm.com/commands/monitor
+querydelay="22"
+## ANSI Colors
+ansi="on"
+## Stop Mode | https://docs.linuxgsm.com/features/stop-mode
+# 2 = CTRL+c (Rust saves the world on exit)
+stopmode="2"
+## Query mode: 1 = session only
+querymode="1"
+querytype="protocol-valve"

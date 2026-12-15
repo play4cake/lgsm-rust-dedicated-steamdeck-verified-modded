@@ -1,0 +1,14 @@
+{
+  "Entity Settings": {
+    "Amount To Trigger Entity Message": 150000,
+    "Enable Entity Message": false
+  },
+  "GUIAnnouncements Settings": {
+    "Banner Color": "Red",
+    "Enable GUI Announcements": true,
+    "Text Color": "White"
+  },
+  "Settings": {
+    "Enable Console Notice": true
+  }
+}
