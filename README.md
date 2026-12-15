@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/banner.png" alt="Rust dedicated server · LinuxGSM" width="100%"></p>
 
-<p align="center"><b>English</b> · <a href="README.ru.md">Русский</a></p>
+<p align="center"><a href="#english">🇬🇧 English</a> · <a href="#russian">🇷🇺 Русский</a></p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/LinuxGSM-rustserver-e8893f" alt="LinuxGSM">
@@ -11,6 +11,26 @@
   <img src="https://img.shields.io/badge/license-MIT-lightgrey" alt="MIT">
 </p>
 
+<a id="contents"></a>
+
+## 📖 Contents · Содержание
+
+| 🇬🇧 English | 🇷🇺 Русский |
+| --- | --- |
+| [🛢️ Rust dedicated server: Steam Deck friendly, modded](#english) | [🛢️ Выделенный сервер Rust: для Steam Deck, с модами](#russian) |
+| [✨ What you get](#en-what-you-get) | [✨ Что внутри](#ru-what-you-get) |
+| [📦 What you need](#en-what-you-need) | [📦 Что нужно](#ru-what-you-need) |
+| [🚀 Quick start: Docker](#en-quick-start-docker) | [🚀 Быстрый старт: Docker](#ru-quick-start-docker) |
+| [🦭 Quick start: Podman](#en-quick-start-podman) | [🦭 Быстрый старт: Podman](#ru-quick-start-podman) |
+| [⚙️ Settings](#en-settings) | [⚙️ Настройки](#ru-settings) |
+| [🧩 Plugins](#en-plugins) | [🧩 Плагины](#ru-plugins) |
+| [🔄 Updates and wipes](#en-updates-and-wipes) | [🔄 Обновления и вайпы](#ru-updates-and-wipes) |
+| [🛟 Backups](#en-backups) | [🛟 Бэкапы](#ru-backups) |
+| [🎮 Steam Deck](#en-steam-deck) | [🎮 Steam Deck](#ru-steam-deck) |
+| [🙏 Credits](#en-credits) | [🙏 Благодарности](#ru-credits) |
+
+<a id="english"></a>
+
 # 🛢️ Rust dedicated server: Steam Deck friendly, modded
 
 A ready Rust server for Linux. It runs in a container with [LinuxGSM](https://linuxgsm.com),
@@ -19,9 +39,10 @@ on Docker or Podman.
 The settings and the plugin pack are the ones we use on our own server. Fill in a name and a password,
 start it, and play.
 
+<a id="en-what-you-get"></a>
 ## ✨ What you get
 
-- 🎮 **Steam Deck and Linux players can join.** Easy Anti-Cheat is off (see [Steam Deck](#-steam-deck)).
+- 🎮 **Steam Deck and Linux players can join.** Easy Anti-Cheat is off (see [Steam Deck](#en-steam-deck)).
 - 🧩 **22 Oxide plugins with our configs**, plus our configs for 3 more you can add yourself.
 - 🔄 **Updates on start.** LinuxGSM updates Rust every time the container starts.
 - 🩺 **Health check** that watches the server process.
@@ -39,6 +60,7 @@ start it, and play.
 
 Full list with authors and links: [oxide/plugins/README.md](oxide/plugins/README.md).
 
+<a id="en-what-you-need"></a>
 ## 📦 What you need
 
 - A Linux server with **4+ CPU cores, 8+ GB RAM** (12 GB is more comfortable) and **25+ GB** free disk.
@@ -46,6 +68,7 @@ Full list with authors and links: [oxide/plugins/README.md](oxide/plugins/README
 - Open ports: **28015/udp** (game), **28017/udp** (server list), **28082/tcp** (Rust+ app).
   RCON **28016/tcp** only for your admin IPs.
 
+<a id="en-quick-start-docker"></a>
 ## 🚀 Quick start: Docker
 
 ```bash
@@ -58,8 +81,9 @@ docker compose up -d
 docker compose logs -f     # first start downloads ~10 GB, give it time
 ```
 
-Then install Oxide once, see [Plugins](#-plugins).
+Then install Oxide once, see [Plugins](#en-plugins).
 
+<a id="en-quick-start-podman"></a>
 ## 🦭 Quick start: Podman
 
 ```bash
@@ -76,6 +100,7 @@ The unit starts on boot by itself. To keep the image fresh, turn on `podman-auto
 
 > 💡 Not sure? Run `./setup.sh --dry-run` first. It only shows what it would do.
 
+<a id="en-settings"></a>
 ## ⚙️ Settings
 
 All settings are in `.env`. After a change run `sudo ./setup.sh` again and restart the container.
@@ -100,6 +125,7 @@ All settings are in `.env`. After a change run `sudo ./setup.sh` again and resta
 Other Rust settings (description, radio stations, idle kick) are in
 `data/serverfiles/server/rustserver/cfg/server.cfg`.
 
+<a id="en-plugins"></a>
 ## 🧩 Plugins
 
 The plugins run on [Oxide (uMod)](https://umod.org). Install it once after the first start:
@@ -124,6 +150,7 @@ Where things are:
 Raidable Bases, Bradley Tiers and a few small plugins are **not** in the repo: they are paid or the license
 is not clear. Our configs for them are included, so just drop the `.cs` file in.
 
+<a id="en-updates-and-wipes"></a>
 ## 🔄 Updates and wipes
 
 - 🆕 **Rust** updates by itself on every container start (`updateonstart="on"`).
@@ -133,6 +160,7 @@ is not clear. Our configs for them are included, so just drop the `.cs` file in.
 - 🗺️ **Wipe the map:** stop the server, delete `data/serverfiles/server/rustserver/*.map` and `*.sav*`, start again.
   To get a new map, change `SEED` too.
 
+<a id="en-backups"></a>
 ## 🛟 Backups
 
 ```bash
@@ -142,6 +170,7 @@ docker exec -u linuxgsm lgsm-rust ./rustserver backup
 LinuxGSM keeps the 4 newest backups inside `data/` (`./rustserver details` shows the exact folder).
 You can also copy the whole `data/` folder while the server is stopped.
 
+<a id="en-steam-deck"></a>
 ## 🎮 Steam Deck
 
 Rust players on Steam Deck or Linux use Proton, and Easy Anti-Cheat does not let them join most servers.
@@ -150,6 +179,7 @@ This server turns EAC and VAC off (`EAC=0`, `SECURE=0`), so they can play.
 ⚠️ **The trade-off:** no anti-cheat. Keep the server private, or with friends you trust,
 or watch it with admin tools (Vanish and RCON).
 
+<a id="en-credits"></a>
 ## 🙏 Credits
 
 - [LinuxGSM](https://linuxgsm.com) and its [Docker images](https://github.com/GameServerManagers/docker-gameserver)
@@ -158,3 +188,169 @@ or watch it with admin tools (Vanish and RCON).
 - Rust is made by [Facepunch Studios](https://facepunch.com). This project is not affiliated with them.
 
 Our own files are under the [MIT license](LICENSE).
+
+<p align="right"><a href="#contents">⬆️ Contents</a></p>
+
+---
+
+<a id="russian"></a>
+
+# 🛢️ Выделенный сервер Rust: для Steam Deck, с модами
+
+Готовый сервер Rust для Linux. Работает в контейнере с [LinuxGSM](https://linuxgsm.com),
+в Docker или в Podman.
+
+Настройки и набор плагинов те же, что на нашем сервере. Впишите название и пароль,
+запустите и играйте.
+
+<a id="ru-what-you-get"></a>
+## ✨ Что внутри
+
+- 🎮 **Можно играть со Steam Deck и с Linux.** Easy Anti-Cheat выключен (см. [Steam Deck](#ru-steam-deck)).
+- 🧩 **22 плагина Oxide с нашими настройками** и наши конфиги ещё для 3 плагинов, которые можно добавить самому.
+- 🔄 **Обновление при запуске.** LinuxGSM обновляет Rust при каждом старте контейнера.
+- 🩺 **Проверка здоровья**: следит, что процесс сервера жив.
+- 🐳 **Docker Compose** и 🦭 **Podman Quadlet**, настройки у обоих одинаковые.
+- 🔒 **В git нет секретов.** Название, пароль и порты лежат в `.env`, а он в git не попадает.
+
+**Плагины в наборе:**
+
+| Группа | Плагины |
+| --- | --- |
+| ⚔️ Геймплей | Night Zombies, Bradley Guards, Heli Sams, ZLevels Remastered, Gather Manager, Stack Modifier |
+| 🛠️ Удобство | Furnace Splitter, Clear Repair, Perfect Repair, Loot Scanner, Radio Station Manager |
+| 📢 События и сообщения | Timed Events, Chinook Drop Randomizer, Inbound, Simple Kill Feed, Save Announcer, Welcomer, Wipe Info, Simple Time, Update Notice |
+| 🛡️ Админам | Vanish, Copy Paste |
+
+Полный список с авторами и ссылками: [oxide/plugins/README.md](oxide/plugins/README.md).
+
+<a id="ru-what-you-need"></a>
+## 📦 Что нужно
+
+- Сервер на Linux: **от 4 ядер, от 8 ГБ ОЗУ** (с 12 ГБ спокойнее) и **от 25 ГБ** на диске.
+- Docker с плагином compose **или** Podman 4.4+ с systemd.
+- Открытые порты: **28015/udp** (игра), **28017/udp** (список серверов), **28082/tcp** (приложение Rust+).
+  RCON **28016/tcp** открывайте только для своих адресов.
+
+<a id="ru-quick-start-docker"></a>
+## 🚀 Быстрый старт: Docker
+
+```bash
+git clone https://github.com/play4cake/lgsm-rust-dedicated-steamdeck-verified-modded.git
+cd lgsm-rust-dedicated-steamdeck-verified-modded
+cp .env.example .env
+nano .env                  # впишите SERVER_NAME и RCON_PASSWORD
+sudo ./setup.sh            # подготовит папку ./data
+docker compose up -d
+docker compose logs -f     # первый запуск качает ~10 ГБ, подождите
+```
+
+Потом один раз поставьте Oxide, см. [Плагины](#ru-plugins).
+
+<a id="ru-quick-start-podman"></a>
+## 🦭 Быстрый старт: Podman
+
+```bash
+git clone https://github.com/play4cake/lgsm-rust-dedicated-steamdeck-verified-modded.git /opt/lgsm-rust
+cd /opt/lgsm-rust
+cp .env.example .env
+nano .env                  # SERVER_NAME, RCON_PASSWORD, DATA_DIR=/opt/lgsm-rust/data
+sudo ./setup.sh --podman   # подготовит данные и поставит юнит Quadlet
+sudo systemctl start lgsm-rust
+journalctl -u lgsm-rust -f
+```
+
+Юнит сам запускается при загрузке. Чтобы образ обновлялся, включите `podman-auto-update.timer`.
+
+> 💡 Сомневаетесь? Сначала запустите `./setup.sh --dry-run`. Он только покажет, что сделает.
+
+<a id="ru-settings"></a>
+## ⚙️ Настройки
+
+Все настройки в `.env`. После изменений снова запустите `sudo ./setup.sh` и перезапустите контейнер.
+
+| Переменная | По умолчанию | Что значит |
+| --- | --- | --- |
+| `SERVER_NAME` | My Rust Server | Название в списке серверов |
+| `RCON_PASSWORD` | change-me-please | Пароль админа для RCON. **Обязательно смените** |
+| `MAX_PLAYERS` | 16 | Слоты для игроков |
+| `WORLD_SIZE` | 2500 | Размер карты в метрах (1000-6000) |
+| `SEED` / `SALT` | 173334 | Сид карты. Одинаковый сид = одинаковая карта |
+| `SERVER_LEVEL` | Procedural Map | Тип карты |
+| `SAVE_INTERVAL` | 1800 | Автосохранение раз в N секунд |
+| `TICKRATE` / `FPS` | 10 / 30 | Скорость сервера. Низкие значения берегут процессор |
+| `EAC` / `SECURE` | 0 / 0 | Античит выключен, это нужно для Steam Deck |
+| `DESPAWN` | 270 | Через сколько секунд исчезают выброшенные вещи |
+| `HACKABLE_CRATE_SECONDS` | 22 | Время взлома запертого ящика (в игре по умолчанию 900) |
+| `GAME_PORT` / `QUERY_PORT` | 28015 / 28017 | Порты UDP |
+| `RCON_PORT` / `APP_PORT` | 28016 / 28082 | Порты TCP |
+| `DATA_DIR` | ./data | Где лежат файлы сервера |
+
+Остальные настройки Rust (описание, радиостанции, кик за бездействие) лежат в
+`data/serverfiles/server/rustserver/cfg/server.cfg`.
+
+<a id="ru-plugins"></a>
+## 🧩 Плагины
+
+Плагины работают на [Oxide (uMod)](https://umod.org). Поставьте его один раз после первого запуска:
+
+```bash
+docker exec -it -u linuxgsm lgsm-rust ./rustserver mods-install    # выберите: rustoxide
+docker restart lgsm-rust
+```
+
+В Podman то же самое через `podman exec` и `systemctl restart lgsm-rust`.
+
+Где что лежит:
+
+| Что | Где |
+| --- | --- |
+| Плагины (`.cs`) | `data/serverfiles/oxide/plugins/` |
+| Конфиги плагинов (`.json`) | `data/serverfiles/oxide/config/` |
+| Конфиг LinuxGSM | `data/config-lgsm/rustserver/rustserver.cfg` |
+
+`setup.sh` не перезаписывает файлы плагинов, которые уже есть. С `--force` вернёт их к версии из репозитория.
+
+Raidable Bases, Bradley Tiers и пара мелких плагинов в репозиторий **не** входят: они платные или у них
+непонятная лицензия. Наши конфиги для них есть, так что достаточно положить файл `.cs`.
+
+<a id="ru-updates-and-wipes"></a>
+## 🔄 Обновления и вайпы
+
+- 🆕 **Rust** обновляется сам при каждом запуске контейнера (`updateonstart="on"`).
+  Вышел ежемесячный форс-вайп? Просто перезапустите контейнер.
+- 🧩 **Oxide** после обновления Rust не работает, пока его тоже не обновить:
+  `docker exec -u linuxgsm lgsm-rust ./rustserver mods-update`, потом перезапуск.
+- 🗺️ **Вайп карты:** остановите сервер, удалите `data/serverfiles/server/rustserver/*.map` и `*.sav*`, запустите снова.
+  Для новой карты смените ещё и `SEED`.
+
+<a id="ru-backups"></a>
+## 🛟 Бэкапы
+
+```bash
+docker exec -u linuxgsm lgsm-rust ./rustserver backup
+```
+
+LinuxGSM хранит 4 последних бэкапа внутри `data/` (точную папку покажет `./rustserver details`).
+Ещё можно просто скопировать всю папку `data/`, пока сервер остановлен.
+
+<a id="ru-steam-deck"></a>
+## 🎮 Steam Deck
+
+Игроки со Steam Deck и с Linux запускают Rust через Proton, и Easy Anti-Cheat не пускает их на большинство серверов.
+Здесь EAC и VAC выключены (`EAC=0`, `SECURE=0`), поэтому они могут играть.
+
+⚠️ **Обратная сторона:** античита нет. Делайте сервер закрытым или для своих,
+или присматривайте за ним через админские инструменты (Vanish и RCON).
+
+<a id="ru-credits"></a>
+## 🙏 Благодарности
+
+- [LinuxGSM](https://linuxgsm.com) и его [Docker-образы](https://github.com/GameServerManagers/docker-gameserver)
+- [Oxide / uMod](https://umod.org)
+- Авторы плагинов, список в [oxide/plugins/README.md](oxide/plugins/README.md). У каждого плагина своя лицензия.
+- Rust делает [Facepunch Studios](https://facepunch.com). Этот проект с ними не связан.
+
+Наши собственные файлы под [лицензией MIT](LICENSE).
+
+<p align="right"><a href="#contents">⬆️ К содержанию</a></p>
