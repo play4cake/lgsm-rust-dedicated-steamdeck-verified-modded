@@ -22,6 +22,7 @@
 | [📦 What you need](#en-what-you-need) | [📦 Что нужно](#ru-what-you-need) |
 | [🚀 Quick start: Docker](#en-quick-start-docker) | [🚀 Быстрый старт: Docker](#ru-quick-start-docker) |
 | [🦭 Quick start: Podman](#en-quick-start-podman) | [🦭 Быстрый старт: Podman](#ru-quick-start-podman) |
+| [🧰 Without compose: docker run, podman run](#en-without-compose) | [🧰 Без compose: docker run, podman run](#ru-without-compose) |
 | [⚙️ Settings](#en-settings) | [⚙️ Настройки](#ru-settings) |
 | [🧩 Plugins](#en-plugins) | [🧩 Плагины](#ru-plugins) |
 | [🔄 Updates and wipes](#en-updates-and-wipes) | [🔄 Обновления и вайпы](#ru-updates-and-wipes) |
@@ -99,6 +100,32 @@ journalctl -u lgsm-rust -f
 The unit starts on boot by itself. To keep the image fresh, turn on `podman-auto-update.timer`.
 
 > 💡 Not sure? Run `./setup.sh --dry-run` first. It only shows what it would do.
+
+<a id="en-without-compose"></a>
+## 🧰 Without compose: docker run, podman run
+
+`podman compose up -d` works with the same `compose.yaml` (Podman needs `podman-compose` or the Docker compose plugin for that).
+
+No compose at all? This is the same container in one command. `.env` and `setup.sh` stay as they are, and the first line loads `.env` into your shell:
+
+```bash
+sudo ./setup.sh            # prepares ./data, as above
+set -a; . ./.env; set +a      # the same .env as for compose
+docker run -d --name "${CONTAINER_NAME:-lgsm-rust}" --restart unless-stopped \
+  -e TZ="${TZ:-Etc/UTC}" \
+  -p "${GAME_PORT:-28015}:${GAME_PORT:-28015}/udp" -p "${QUERY_PORT:-28017}:${QUERY_PORT:-28017}/udp" \
+  -p "${RCON_PORT:-28016}:${RCON_PORT:-28016}/tcp" -p "${APP_PORT:-28082}:${APP_PORT:-28082}/tcp" \
+  -v "$(readlink -m "${DATA_DIR:-./data}"):/data" \
+  --health-cmd "pgrep -f '[R]ustDedicated' | xargs -r ps -o stat= -p | grep -qv Z" \
+  --health-interval 90s --health-timeout 10s --health-start-period 60m --health-retries 4 \
+  --stop-timeout 120 \
+  "${IMAGE:-docker.io/gameservermanagers/gameserver:rust}"
+```
+
+Then install Oxide once, see [Plugins](#en-plugins).
+
+- 🦭 **Podman:** the same command with `sudo podman run`. On SELinux systems (Fedora, RHEL, Rocky) write `/data:Z` instead of `/data`. After a reboot a `podman run` container starts again only with `podman-restart.service` turned on, so for a server the Quadlet unit above is better.
+- 📜 Logs: `docker logs -f lgsm-rust`. Stop and remove: `docker rm -f lgsm-rust` (the game stays in `DATA_DIR`). Update the image: `docker pull` the same image, `docker rm -f lgsm-rust` and run the command again.
 
 <a id="en-settings"></a>
 ## ⚙️ Settings
@@ -263,6 +290,32 @@ journalctl -u lgsm-rust -f
 Юнит сам запускается при загрузке. Чтобы образ обновлялся, включите `podman-auto-update.timer`.
 
 > 💡 Сомневаетесь? Сначала запустите `./setup.sh --dry-run`. Он только покажет, что сделает.
+
+<a id="ru-without-compose"></a>
+## 🧰 Без compose: docker run, podman run
+
+`podman compose up -d` работает с тем же `compose.yaml` (Podman'у для этого нужен `podman-compose` или плагин Docker compose).
+
+Совсем без compose? Это тот же контейнер одной командой. `.env` и `setup.sh` остаются как есть, а первая строка загружает `.env` в вашу оболочку:
+
+```bash
+sudo ./setup.sh            # подготовит ./data, как выше
+set -a; . ./.env; set +a      # тот же .env, что и для compose
+docker run -d --name "${CONTAINER_NAME:-lgsm-rust}" --restart unless-stopped \
+  -e TZ="${TZ:-Etc/UTC}" \
+  -p "${GAME_PORT:-28015}:${GAME_PORT:-28015}/udp" -p "${QUERY_PORT:-28017}:${QUERY_PORT:-28017}/udp" \
+  -p "${RCON_PORT:-28016}:${RCON_PORT:-28016}/tcp" -p "${APP_PORT:-28082}:${APP_PORT:-28082}/tcp" \
+  -v "$(readlink -m "${DATA_DIR:-./data}"):/data" \
+  --health-cmd "pgrep -f '[R]ustDedicated' | xargs -r ps -o stat= -p | grep -qv Z" \
+  --health-interval 90s --health-timeout 10s --health-start-period 60m --health-retries 4 \
+  --stop-timeout 120 \
+  "${IMAGE:-docker.io/gameservermanagers/gameserver:rust}"
+```
+
+Потом один раз поставьте Oxide, см. [Плагины](#ru-plugins).
+
+- 🦭 **Podman:** та же команда с `sudo podman run`. На системах с SELinux (Fedora, RHEL, Rocky) пишите `/data:Z` вместо `/data`. Контейнер из `podman run` после перезагрузки поднимется сам, только если включён `podman-restart.service`, поэтому для сервера лучше юнит Quadlet выше.
+- 📜 Логи: `docker logs -f lgsm-rust`. Остановить и удалить: `docker rm -f lgsm-rust` (игра останется в `DATA_DIR`). Обновить образ: `docker pull` того же образа, `docker rm -f lgsm-rust` и снова команда выше.
 
 <a id="ru-settings"></a>
 ## ⚙️ Настройки
