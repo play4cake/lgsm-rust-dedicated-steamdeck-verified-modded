@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="560" viewBox="0 0 1280 560">
+  <!-- The 22 plugins of oxide/plugins, grouped as in README.md; facts from oxide/config -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#120f26"/><stop offset="0.6" stop-color="#1a1538"/><stop offset="1" stop-color="#241d4d"/></linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2157"/><stop offset="1" stop-color="#211a47"/></linearGradient>
+    <linearGradient id="blk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#30276a"/><stop offset="1" stop-color="#2a2159"/></linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2159"/><stop offset="1" stop-color="#231b4a"/></linearGradient>
+    <linearGradient id="hdr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff9d4d"/><stop offset="1" stop-color="#c2521c"/></linearGradient>
+    <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="1.2" fill="#b9a8ff" opacity="0.12"/></pattern>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#000000" flood-opacity="0.45"/></filter>
+    
+  </defs>
+  <rect width="1280" height="560" rx="16" fill="url(#bg)"/>
+  <rect width="1280" height="560" rx="16" fill="url(#dots)"/>
+  <g font-family="DejaVu Sans, Noto Sans, sans-serif" fill="#f1eeff">
+<text x="40" y="48" font-size="26" fill="#ffffff" font-weight="bold">22 plugins, grouped by what they do</text>
+<rect x="40" y="58" width="120" height="3" rx="1.5" fill="url(#hdr)"/>
+<text x="40" y="84" font-size="14" fill="#a99be0">all of them are in oxide/plugins · our settings for 20 of them are in oxide/config</text>
+<rect x="30" y="104" width="600" height="204" rx="13" fill="url(#card)" stroke="#ff6f7d" stroke-opacity="0.85" filter="url(#sh)"/>
+<text x="48" y="138" font-size="20" fill="#c8bdf2"><tspan font-family="Noto Color Emoji, sans-serif">⚔️</tspan></text>
+<text x="82" y="136" font-size="17" fill="#ffffff" font-weight="bold">Gameplay</text>
+<text x="610" y="136" font-size="17" fill="#ff6f7d" font-weight="bold" text-anchor="end">6</text>
+<rect x="44.0" y="156" width="281.0" height="39" rx="8" fill="url(#blk)" stroke="#3a3170" stroke-opacity="1"/>
+<text x="56.0" y="172" font-size="12.5" fill="#ffffff" font-weight="bold">Night Zombies</text>
+<text x="56.0" y="187" font-size="11.5" fill="#c8bdf2">scarecrows after 15:30</text>
+<rect x="335.0" y="156" width="281.0" height="39" rx="8" fill="url(#blk)" stroke="#3a3170" stroke-opacity="1"/>
+<text x="347.0" y="172" font-size="12.5" fill="#ffffff" font-weight="bold">Bradley Guards</text>
+<text x="347.0" y="187" font-size="11.5" fill="#c8bdf2">armed guards at the wreck</text>
+<rect x="44.0" y="202" width="281.0" height="39" rx="8" fill="url(#blk)" stroke="#3a3170" stroke-opacity="1"/>
+<text x="56.0" y="218" font-size="12.5" fill="#ffffff" font-weight="bold">Heli Sams</text>
+<text x="56.0" y="233" font-size="11.5" fill="#c8bdf2">SAM sites shoot at helicopters</text>
+<rect x="335.0" y="202" width="281.0" height="39" rx="8" fill="url(#blk)" stroke="#3a3170" stroke-opacity="1"/>
+<text x="347.0" y="218" font-size="12.5" fill="#ffffff" font-weight="bold">ZLevels Remastered</text>
+<text x="347.0" y="233" font-size="11.5" fill="#c8bdf2">skills with levels up to 33</text>
+<rect x="44.0" y="248" width="281.0" height="39" rx="8" fill="url(#blk)" stroke="#3a3170" stroke-opacity="1"/>
+<text x="56.0" y="264" font-size="12.5" fill="#ffffff" font-weight="bold">Gather Manager</text>
+<text x="56.0" y="279" font-size="11.5" fill="#c8bdf2">×2 resources</text>
+<rect x="335.0" y="248" width="281.0" height="39" rx="8" fill="url(#blk)" stroke="#3a3170" stroke-opacity="1"/>
+<text x="347.0" y="264" font-size="12.5" fill="#ffffff" font-weight="bold">Stack Modifier</text>
+<text x="347.0" y="279" font-size="11.5" fill="#c8bdf2">bigger stacks</text>
+<rect x="30" y="330" width="600" height="204" rx="13" fill="url(#card)" stroke="#7cc4ff" stroke-opacity="0.85" filter="url(#sh)"/>
+<text x="48" y="364" font-size="20" fill="#c8bdf2"><tspan font-family="Noto Color Emoji, sans-serif">🛠️</tspan></text>
+<text x="82" y="362" font-size="17" fill="#ffffff" font-weight="bold">Quality of life</text>
+<text x="610" y="362" font-size="17" fill="#7cc4ff" font-weight="bold" text-anchor="end">5</text>
+<rect x="44.0" y="382" width="281.0" height="39" rx="8" fill="url(#blk)" stroke="#3a3170" stroke-opacity="1"/>
+<text x="56.0" y="398" font-size="12.5" fill="#ffffff" font-weight="bold">Furnace Splitter</text>
+<text x="56.0" y="413" font-size="11.5" fill="#c8bdf2">splits resources by itself</text>
+<rect x="335.0" y="382" width="281.0" height="39" rx="8" fill="url(#blk)" stroke="#3a3170" stroke-opacity="1"/>
+<text x="347.0" y="398" font-size="12.5" fill="#ffffff" font-weight="bold">Clear Repair</text>
+<text x="347.0" y="413" font-size="11.5" fill="#c8bdf2">what is missing for a repair</text>
+<rect x="44.0" y="428" width="281.0" height="39" rx="8" fill="url(#blk)" stroke="#3a3170" stroke-opacity="1"/>
+<text x="56.0" y="444" font-size="12.5" fill="#ffffff" font-weight="bold">Perfect Repair</text>
+<text x="56.0" y="459" font-size="11.5" fill="#c8bdf2">full repair, no red bar</text>
+<rect x="335.0" y="428" width="281.0" height="39" rx="8" fill="url(#blk)" stroke="#3a3170" stroke-opacity="1"/>
+<text x="347.0" y="444" font-size="12.5" fill="#ffffff" font-weight="bold">Loot Scanner</text>
+<text x="347.0" y="459" font-size="11.5" fill="#c8bdf2">look into crates with binoculars</text>
+<rect x="44.0" y="474" width="281.0" height="39" rx="8" fill="url(#blk)" stroke="#3a3170" stroke-opacity="1"/>
+<text x="56.0" y="490" font-size="12.5" fill="#ffffff" font-weight="bold">Radio Station Manager</text>
+<text x="56.0" y="505" font-size="11.5" fill="#c8bdf2">boombox stations</text>
+<rect x="650" y="104" width="600" height="296" rx="13" fill="url(#card)" stroke="#ffb84d" stroke-opacity="0.85" filter="url(#sh)"/>
+<text x="668" y="138" font-size="20" fill="#c8bdf2"><tspan font-family="Noto Color Emoji, sans-serif">📢</tspan></text>
+<text x="702" y="136" font-size="17" fill="#ffffff" font-weight="bold">Events and messages</text>
+<text x="1230" y="136" font-size="17" fill="#ffb84d" font-weight="bold" text-anchor="end">9</text>
+<rect x="664.0" y="156" width="281.0" height="39" rx="8" fill="url(#blk)" stroke="#3a3170" stroke-opacity="1"/>
+<text x="676.0" y="172" font-size="12.5" fill="#ffffff" font-weight="bold">Timed Events</text>
+<text x="676.0" y="187" font-size="11.5" fill="#c8bdf2">cargo, heli, Bradley, CH47</text>
+<rect x="955.0" y="156" width="281.0" height="39" rx="8" fill="url(#blk)" stroke="#3a3170" stroke-opacity="1"/>
+<text x="967.0" y="172" font-size="12.5" fill="#ffffff" font-weight="bold">Chinook Drop Randomizer</text>
+<text x="967.0" y="187" font-size="11.5" fill="#c8bdf2">where crates fall</text>
+<rect x="664.0" y="202" width="281.0" height="39" rx="8" fill="url(#blk)" stroke="#3a3170" stroke-opacity="1"/>
+<text x="676.0" y="218" font-size="12.5" fill="#ffffff" font-weight="bold">Inbound</text>
+<text x="676.0" y="233" font-size="11.5" fill="#c8bdf2">who is coming and where</text>
+<rect x="955.0" y="202" width="281.0" height="39" rx="8" fill="url(#blk)" stroke="#3a3170" stroke-opacity="1"/>
+<text x="967.0" y="218" font-size="12.5" fill="#ffffff" font-weight="bold">Simple Kill Feed</text>
+<text x="967.0" y="233" font-size="11.5" fill="#c8bdf2">kills in the corner</text>
+<rect x="664.0" y="248" width="281.0" height="39" rx="8" fill="url(#blk)" stroke="#3a3170" stroke-opacity="1"/>
+<text x="676.0" y="264" font-size="12.5" fill="#ffffff" font-weight="bold">Save Announcer</text>
+<text x="676.0" y="279" font-size="11.5" fill="#c8bdf2">before a save</text>
+<rect x="955.0" y="248" width="281.0" height="39" rx="8" fill="url(#blk)" stroke="#3a3170" stroke-opacity="1"/>
+<text x="967.0" y="264" font-size="12.5" fill="#ffffff" font-weight="bold">Welcomer</text>
+<text x="967.0" y="279" font-size="11.5" fill="#c8bdf2">joins and leaves</text>
+<rect x="664.0" y="294" width="281.0" height="39" rx="8" fill="url(#blk)" stroke="#3a3170" stroke-opacity="1"/>
+<text x="676.0" y="310" font-size="12.5" fill="#ffffff" font-weight="bold">Wipe Info</text>
+<text x="676.0" y="325" font-size="11.5" fill="#c8bdf2">/wipe</text>
+<rect x="955.0" y="294" width="281.0" height="39" rx="8" fill="url(#blk)" stroke="#3a3170" stroke-opacity="1"/>
+<text x="967.0" y="310" font-size="12.5" fill="#ffffff" font-weight="bold">Simple Time</text>
+<text x="967.0" y="325" font-size="11.5" fill="#c8bdf2">/time</text>
+<rect x="664.0" y="340" width="281.0" height="39" rx="8" fill="url(#blk)" stroke="#3a3170" stroke-opacity="1"/>
+<text x="676.0" y="356" font-size="12.5" fill="#ffffff" font-weight="bold">Update Notice</text>
+<text x="676.0" y="371" font-size="11.5" fill="#c8bdf2">new Rust versions</text>
+<rect x="650" y="422" width="600" height="112" rx="13" fill="url(#card)" stroke="#5ee6a0" stroke-opacity="0.85" filter="url(#sh)"/>
+<text x="668" y="456" font-size="20" fill="#c8bdf2"><tspan font-family="Noto Color Emoji, sans-serif">🛡️</tspan></text>
+<text x="702" y="454" font-size="17" fill="#ffffff" font-weight="bold">Admin</text>
+<text x="1230" y="454" font-size="17" fill="#5ee6a0" font-weight="bold" text-anchor="end">2</text>
+<rect x="664.0" y="474" width="281.0" height="39" rx="8" fill="url(#blk)" stroke="#3a3170" stroke-opacity="1"/>
+<text x="676.0" y="490" font-size="12.5" fill="#ffffff" font-weight="bold">Vanish</text>
+<text x="676.0" y="505" font-size="11.5" fill="#c8bdf2">invisible admin</text>
+<rect x="955.0" y="474" width="281.0" height="39" rx="8" fill="url(#blk)" stroke="#3a3170" stroke-opacity="1"/>
+<text x="967.0" y="490" font-size="12.5" fill="#ffffff" font-weight="bold">Copy Paste</text>
+<text x="967.0" y="505" font-size="11.5" fill="#c8bdf2">copy and paste buildings</text>
+  </g>
+</svg>
