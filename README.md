@@ -11,6 +11,14 @@
   <img src="https://img.shields.io/badge/license-MIT-lightgrey" alt="MIT">
 </p>
 
+<p align="center">
+  <img src="docs/badges/steam-deck.svg" alt="EAC is off, Steam Deck and Linux players can join">
+  <img src="docs/badges/gather.svg" alt="Double resources from gathering">
+  <img src="docs/badges/night-zombies.svg" alt="Zombies at night">
+  <img src="docs/badges/health-check.svg" alt="Health check of the game process">
+  <img src="docs/badges/languages.svg" alt="Documentation in English and Russian">
+</p>
+
 <a id="contents"></a>
 
 ## 📖 Contents · Содержание
@@ -40,6 +48,14 @@ on Docker or Podman.
 The settings and the plugin pack are the ones we use on our own server. Fill in a name and a password,
 start it, and play.
 
+| | At a glance |
+| --- | --- |
+| 🎮 Who can join | PC, Linux and Steam Deck players: Easy Anti-Cheat and VAC are off |
+| 🧩 Mods | Oxide with 22 plugins: night zombies, ×2 gathering, bigger stacks, skills, kill feed, events |
+| 🗺️ World | procedural map, 2500 m, 16 players by default |
+| 🐳 Runs on | LinuxGSM image `gameserver:rust` with Docker compose, `docker run`, `podman run` or Podman Quadlet |
+| 💾 Needs | 4+ CPU cores, 8+ GB of RAM, 25+ GB of disk |
+
 <a id="en-what-you-get"></a>
 ## ✨ What you get
 
@@ -49,6 +65,10 @@ start it, and play.
 - 🩺 **Health check** that watches the server process.
 - 🐳 **Docker Compose** and 🦭 **Podman Quadlet** files, same settings for both.
 - 🔒 **No secrets in git.** Your name, password and ports live in `.env`, which is not committed.
+
+<p align="center"><img src="docs/how-it-works.png" alt="How it works: setup.sh turns .env, the config and the Oxide plugins into the data folder, the LinuxGSM container runs Rust with Oxide from it, players connect over UDP 28015; below are the five steps of the first start" width="100%"></p>
+
+<p align="center"><img src="docs/events-and-boosts.png" alt="Values from our configs: cargo ship, cargo plane, patrol helicopter, Bradley and Chinook come every 125 to 160 minutes, 750 zombies are on the map from 15:30 to 03:30 in-game time, gathering x2, resource stacks x190, skill levels up to 33, locked crate in 22 seconds" width="100%"></p>
 
 **Plugins in the pack:**
 
@@ -83,6 +103,8 @@ docker compose logs -f     # first start downloads ~10 GB, give it time
 ```
 
 Then install Oxide once, see [Plugins](#en-plugins).
+
+<p align="center"><img src="docs/terminal-setup.svg" alt="Animated terminal: setup.sh --dry-run shows the settings, setup.sh prepares the data folder, docker compose starts the server, mods-install adds Oxide" width="100%"></p>
 
 <a id="en-quick-start-podman"></a>
 ## 🦭 Quick start: Podman
@@ -155,6 +177,8 @@ Other Rust settings (description, radio stations, idle kick) are in
 <a id="en-plugins"></a>
 ## 🧩 Plugins
 
+<p align="center"><img src="docs/plugins.png" alt="The 22 plugins in four groups: gameplay, quality of life, events and messages, admin" width="100%"></p>
+
 The plugins run on [Oxide (uMod)](https://umod.org). Install it once after the first start:
 
 ```bash
@@ -163,6 +187,12 @@ docker restart lgsm-rust
 ```
 
 With Podman, use `podman exec` and `systemctl restart lgsm-rust`.
+
+What players see:
+
+<p align="center"><img src="docs/chat-messages.png" alt="Chat messages of nine plugins, the kill feed in the corner and the answer to /gather" width="100%"></p>
+
+<p align="center"><sub>The texts are the real ones from the plugins, player names, places and numbers are examples.</sub></p>
 
 Where things are:
 
@@ -176,6 +206,10 @@ Where things are:
 
 Raidable Bases, Bradley Tiers and a few small plugins are **not** in the repo: they are paid or the license
 is not clear. Our configs for them are included, so just drop the `.cs` file in.
+
+> 🔎 **Privacy:** Welcomer looks up the country of a player who joins: it sends the player's IP address to
+> `ip-api.com` over plain HTTP. If you do not want that, delete `Welcomer.cs` from `data/serverfiles/oxide/plugins/`
+> and do not copy it back with `--force`.
 
 <a id="en-updates-and-wipes"></a>
 ## 🔄 Updates and wipes
@@ -230,6 +264,14 @@ Our own files are under the [MIT license](LICENSE). Third-party files: [THIRD-PA
 Настройки и набор плагинов те же, что на нашем сервере. Впишите название и пароль,
 запустите и играйте.
 
+| | Коротко |
+| --- | --- |
+| 🎮 Кто может зайти | игроки с ПК, Linux и Steam Deck: Easy Anti-Cheat и VAC выключены |
+| 🧩 Моды | Oxide и 22 плагина: ночные зомби, добыча ×2, большие стаки, навыки, лента убийств, события |
+| 🗺️ Мир | процедурная карта 2500 м, по умолчанию 16 игроков |
+| 🐳 Где работает | образ LinuxGSM `gameserver:rust`: Docker compose, `docker run`, `podman run` или Podman Quadlet |
+| 💾 Что нужно | от 4 ядер, от 8 ГБ памяти, от 25 ГБ на диске |
+
 <a id="ru-what-you-get"></a>
 ## ✨ Что внутри
 
@@ -239,6 +281,10 @@ Our own files are under the [MIT license](LICENSE). Third-party files: [THIRD-PA
 - 🩺 **Проверка здоровья**: следит, что процесс сервера жив.
 - 🐳 **Docker Compose** и 🦭 **Podman Quadlet**, настройки у обоих одинаковые.
 - 🔒 **В git нет секретов.** Название, пароль и порты лежат в `.env`, а он в git не попадает.
+
+<p align="center"><img src="docs/how-it-works.png" alt="Как устроено: setup.sh собирает папку данных из .env, конфигов и плагинов Oxide, контейнер LinuxGSM запускает из неё Rust с Oxide, игроки подключаются по UDP 28015; внизу пять шагов первого запуска" width="100%"></p>
+
+<p align="center"><img src="docs/events-and-boosts.png" alt="Значения из наших конфигов: корабль, самолёт, патрульный вертолёт, Bradley и Chinook приходят каждые 125–160 минут, 750 зомби на карте с 15:30 до 03:30 игрового времени, добыча x2, стаки ресурсов x190, навыки до 33 уровня, закрытый ящик за 22 секунды" width="100%"></p>
 
 **Плагины в наборе:**
 
@@ -273,6 +319,8 @@ docker compose logs -f     # первый запуск качает ~10 ГБ, п
 ```
 
 Потом один раз поставьте Oxide, см. [Плагины](#ru-plugins).
+
+<p align="center"><img src="docs/terminal-setup.svg" alt="Анимированный терминал: setup.sh --dry-run показывает настройки, setup.sh готовит папку данных, docker compose запускает сервер, mods-install ставит Oxide" width="100%"></p>
 
 <a id="ru-quick-start-podman"></a>
 ## 🦭 Быстрый старт: Podman
@@ -345,6 +393,8 @@ docker run -d --name "${CONTAINER_NAME:-lgsm-rust}" --restart unless-stopped \
 <a id="ru-plugins"></a>
 ## 🧩 Плагины
 
+<p align="center"><img src="docs/plugins.png" alt="22 плагина в четырёх группах: геймплей, удобство, события и сообщения, админам" width="100%"></p>
+
 Плагины работают на [Oxide (uMod)](https://umod.org). Поставьте его один раз после первого запуска:
 
 ```bash
@@ -353,6 +403,12 @@ docker restart lgsm-rust
 ```
 
 В Podman то же самое через `podman exec` и `systemctl restart lgsm-rust`.
+
+Что видят игроки:
+
+<p align="center"><img src="docs/chat-messages.png" alt="Сообщения девяти плагинов в чате, лента убийств в углу экрана и ответ на команду /gather" width="100%"></p>
+
+<p align="center"><sub>Тексты настоящие, из плагинов; ники, места и числа для примера.</sub></p>
 
 Где что лежит:
 
@@ -366,6 +422,10 @@ docker restart lgsm-rust
 
 Raidable Bases, Bradley Tiers и пара мелких плагинов в репозиторий **не** входят: они платные или у них
 непонятная лицензия. Наши конфиги для них есть, так что достаточно положить файл `.cs`.
+
+> 🔎 **Приватность:** Welcomer узнаёт страну игрока при входе: отправляет его IP-адрес на `ip-api.com` по обычному
+> HTTP. Если это не нужно, удалите `Welcomer.cs` из `data/serverfiles/oxide/plugins/` и не возвращайте его
+> запуском с `--force`.
 
 <a id="ru-updates-and-wipes"></a>
 ## 🔄 Обновления и вайпы

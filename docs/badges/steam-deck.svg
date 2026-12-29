@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="153" height="20" viewBox="0 0 153 20" role="img" aria-label="EAC is off, Steam Deck and Linux players can join">
+  <title>EAC is off, Steam Deck and Linux players can join</title>
+  <rect width="22" height="20" fill="#231b4a"/>
+  <rect x="22" width="131" height="20" fill="#c2521c"/>
+  <circle cx="8" cy="7.5" r="2.4" fill="#ffffff"/><circle cx="14.2" cy="8.2" r="1.9" fill="#ffffff"/><path d="M3.8 15.5 A4.3 4.3 0 0 1 12.2 15.5 Z M12.8 15.5 A5 5 0 0 0 11.8 12.2 A3.4 3.4 0 0 1 17.8 15.5 Z" fill="#ffffff"/>
+  <text x="87.5" y="14" font-family="DejaVu Sans, Verdana, Noto Sans, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" textLength="117" lengthAdjust="spacingAndGlyphs">Steam Deck: EAC off</text>
+</svg>
