@@ -1,5 +1,7 @@
-# Rust dedicated server (LinuxGSM) for Docker Compose.
-# Run ./setup.sh first, then: docker compose up -d
+# EN: Rust dedicated server (LinuxGSM) for Docker Compose.
+#   Run ./setup.sh first, then: docker compose up -d
+# RU: Выделенный сервер Rust (LinuxGSM) для Docker Compose.
+#   Сначала запустите ./setup.sh, затем: docker compose up -d
 services:
   rust:
     image: ${IMAGE:-docker.io/gameservermanagers/gameserver:rust}
@@ -14,14 +16,18 @@ services:
       - "${APP_PORT:-28082}:${APP_PORT:-28082}/tcp"
     volumes:
       - ${DATA_DIR:-./data}:/data
-    # The image's own healthcheck can hang on the Steam query.
-    # This one only checks that RustDedicated is running and is not a zombie.
+    # EN: The image's own healthcheck can hang on the Steam query.
+    #   This one only checks that RustDedicated is running and is not a zombie.
+    # RU: Встроенная в образ проверка может зависнуть на запросе Steam.
+    #   Эта проверяет только то, что RustDedicated запущен и это не зомби.
     healthcheck:
       test: ["CMD-SHELL", "pgrep -f '[R]ustDedicated' | xargs -r ps -o stat= -p | grep -qv Z"]
       interval: 90s
       timeout: 10s
       retries: 4
-      # first start downloads about 10 GB and builds the map
+      # EN: first start downloads about 10 GB and builds the map
+      # RU: при первом запуске скачивается около 10 ГБ и строится карта
       start_period: 60m
-    # give Rust time to save the world on stop
+    # EN: give Rust time to save the world on stop
+    # RU: дать Rust время сохранить мир при остановке
     stop_grace_period: 2m

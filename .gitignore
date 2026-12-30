@@ -1,4 +1,4 @@
-# real settings and server data stay local
+# real settings and server data stay local · настоящие настройки и данные сервера остаются на месте
 .env
 data/
 podman/*.rendered.container
