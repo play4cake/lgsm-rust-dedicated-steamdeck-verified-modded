@@ -1,89 +1,110 @@
 ##################################
-####### Instance Settings ########
+####### Instance Settings · Настройки экземпляра ########
 ##################################
-# LinuxGSM instance config for Rust (rustserver).
-# setup.sh renders this file into data/config-lgsm/rustserver/rustserver.cfg.
-# Values in @AT_SIGNS@ come from .env. Values in ${curly} are LinuxGSM variables, leave them as they are.
-## Predefined Parameters | https://docs.linuxgsm.com/configuration/start-parameters
+# EN: LinuxGSM instance config for Rust (rustserver).
+#   setup.sh renders this file into data/config-lgsm/rustserver/rustserver.cfg.
+#   Values in @AT_SIGNS@ come from .env. Values in ${curly} are LinuxGSM variables, leave them as they are.
+# RU: Конфиг LinuxGSM для экземпляра Rust (rustserver).
+#   setup.sh создаёт из этого файла data/config-lgsm/rustserver/rustserver.cfg.
+#   Значения в @AT_SIGNS@ берутся из .env. Значения в ${curly} - переменные LinuxGSM, их не меняйте.
+## Predefined Parameters | https://docs.linuxgsm.com/configuration/start-parameters · Заданные параметры
 ip="@SERVER_IP@"
-# Display IP | https://docs.linuxgsm.com/alerts#display-ip
+# Display IP | https://docs.linuxgsm.com/alerts#display-ip · Показываемый IP
 displayip="@DISPLAY_IP@"
-## Game port (UDP)
+## Game port (UDP) · Игровой порт (UDP)
 port="@GAME_PORT@"
-## RCON port (TCP)
+## RCON port (TCP) · Порт RCON (TCP)
 rconport="@RCON_PORT@"
-## Rust+ companion app port (TCP). The server must reach companion-rust.facepunch.com.
+## Rust+ companion app port (TCP). The server must reach companion-rust.facepunch.com. · Порт приложения Rust+ (TCP). Серверу нужен доступ к companion-rust.facepunch.com.
 appport="@APP_PORT@"
-## Query port (UDP). Needed to show up in the in-game server browser.
+## Query port (UDP). Needed to show up in the in-game server browser. · Порт запросов (UDP). Нужен, чтобы сервер был виден в списке серверов в игре.
 queryport="@QUERY_PORT@"
-## RCON password
+## RCON password · Пароль RCON
 rconpassword="@RCON_PASSWORD@"
-# Facepunch web panel, RustAdmin desktop and RustAdmin Online = 1, Rusty = 0
+# EN: Facepunch web panel, RustAdmin desktop and RustAdmin Online = 1, Rusty = 0
+# RU: Веб-панель Facepunch, RustAdmin для ПК и RustAdmin Online = 1, Rusty = 0
 rconweb="1"
-# Server name in the server browser
+# EN: Server name in the server browser
+# RU: Имя сервера в списке серверов
 servername="@SERVER_NAME@"
-# vanilla, softcore | https://wiki.facepunch.com/rust/server-gamemodes
+# vanilla, softcore | https://wiki.facepunch.com/rust/server-gamemodes · режим игры: vanilla или softcore
 gamemode="@GAMEMODE@"
-# Procedural Map, Barren, HapisIsland, SavasIsland
+# Procedural Map, Barren, HapisIsland, SavasIsland · варианты карты: Procedural Map, Barren, HapisIsland, SavasIsland
 serverlevel="@SERVER_LEVEL@"
-# Custom map URL (+server.levelurl), empty = off
+# EN: Custom map URL (+server.levelurl), empty = off
+# RU: Адрес своей карты (+server.levelurl), пусто = выключено
 customlevelurl=""
-# Map seed and salt (same values = same map)
+# EN: Map seed and salt (same values = same map)
+# RU: Seed и salt карты (одинаковые значения = одинаковая карта)
 seed="@SEED@"
 salt="@SALT@"
-# More players need a faster CPU
+# EN: More players need a faster CPU
+# RU: Чем больше игроков, тем быстрее нужен процессор
 maxplayers="@MAX_PLAYERS@"
-# Map size in meters, 1000-6000 (default 3000)
+# EN: Map size in meters, 1000-6000 (default 3000)
+# RU: Размер карты в метрах, 1000-6000 (по умолчанию 3000)
 worldsize="@WORLD_SIZE@"
-# Auto-save interval, seconds
+# EN: Auto-save interval, seconds
+# RU: Интервал автосохранения, секунды
 saveinterval="@SAVE_INTERVAL@"
-# Server tick rate, 15-100 (default 30). 10 is lower than default and keeps CPU use down.
+# EN: Server tick rate, 15-100 (default 30). 10 is lower than default and keeps CPU use down.
+# RU: Частота тиков сервера, 15-100 (по умолчанию 30). 10 ниже стандартного значения и снижает нагрузку на процессор.
 tickrate="@TICKRATE@"
-# Server FPS limit
+# EN: Server FPS limit
+# RU: Предел FPS сервера
 fps="@FPS@"
-# Easy Anti-Cheat: 1 = on, 0 = off. Off lets Steam Deck / Linux / Proton players join.
+# EN: Easy Anti-Cheat: 1 = on, 0 = off. Off lets Steam Deck / Linux / Proton players join.
+# RU: Easy Anti-Cheat: 1 = вкл, 0 = выкл. Когда выключен, могут зайти игроки со Steam Deck / Linux / Proton.
 eac="@EAC@"
-# Valve Anti-Cheat: 1 = on, 0 = off
+# EN: Valve Anti-Cheat: 1 = on, 0 = off
+# RU: Valve Anti-Cheat: 1 = вкл, 0 = выкл
 secure="@SECURE@"
-# Text chat: 1 = on, 0 = off
+# EN: Text chat: 1 = on, 0 = off
+# RU: Текстовый чат: 1 = вкл, 0 = выкл
 chat="1"
-# Seconds until dropped items despawn (default 180)
+# EN: Seconds until dropped items despawn (default 180)
+# RU: Через сколько секунд исчезают брошенные предметы (по умолчанию 180)
 despawn="@DESPAWN@"
-# Server-side antihack: 1 = on, 0 = off
+# EN: Server-side antihack: 1 = on, 0 = off
+# RU: Античит на стороне сервера (antihack): 1 = вкл, 0 = выкл
 antihack="@ANTIHACK@"
-# Network encryption: 1 = on, 0 = off
+# EN: Network encryption: 1 = on, 0 = off
+# RU: Шифрование сети: 1 = вкл, 0 = выкл
 encryption="@ENCRYPTION@"
-# PvE mode: 1 = on, 0 = off
+# EN: PvE mode: 1 = on, 0 = off
+# RU: Режим PvE: 1 = вкл, 0 = выкл
 pve="@PVE@"
-# Seconds to hack a locked crate (default 900)
+# EN: Seconds to hack a locked crate (default 900)
+# RU: Сколько секунд взламывается запертый ящик (по умолчанию 900)
 hackablelockedcrate="@HACKABLE_CRATE_SECONDS@"
-# Server browser tags | https://wiki.facepunch.com/rust/server-browser-tags
+# Server browser tags | https://wiki.facepunch.com/rust/server-browser-tags · Теги для списка серверов
 tags="@TAGS@"
-## Server Parameters | https://docs.linuxgsm.com/configuration/start-parameters#additional-parameters
+## Server Parameters | https://docs.linuxgsm.com/configuration/start-parameters#additional-parameters · Параметры сервера
 startparameters="-batchmode +app.listenip ${ip} +app.port ${appport} +server.ip ${ip} +server.port ${port} +server.queryport ${queryport} +antihack.enabled ${antihack} +server.encryption ${encryption} +server.pve ${pve} +server.itemdespawn ${despawn} +fps.limit ${fps} +server.eac ${eac} +server.secure ${secure} +chat.enabled ${chat} +server.tickrate ${tickrate} +hackablelockedcrate.requiredhackseconds ${hackablelockedcrate} +server.hostname \"${servername}\" +server.identity \"${selfname}\" +server.gamemode ${gamemode} +server.level \"${serverlevel}\" +server.seed ${seed} +server.salt ${salt} +server.maxplayers ${maxplayers} +server.worldsize ${worldsize} +server.saveinterval ${saveinterval} +rcon.web ${rconweb} +rcon.ip ${ip} +rcon.port ${rconport} +rcon.password \"${rconpassword}\" +server.tags ${tags} -logfile ${gamelog}"
 
-#### LinuxGSM Settings ####
-## LinuxGSM Stats | https://docs.linuxgsm.com/configuration/linuxgsm-stats
+#### LinuxGSM Settings · Настройки LinuxGSM ####
+## LinuxGSM Stats | https://docs.linuxgsm.com/configuration/linuxgsm-stats · Статистика LinuxGSM
 stats="off"
-## Notification Alerts | https://docs.linuxgsm.com/alerts
+## Notification Alerts | https://docs.linuxgsm.com/alerts · Уведомления
 postalert="off"
 statusalert="off"
-## Updating | https://docs.linuxgsm.com/commands/update
+## Updating | https://docs.linuxgsm.com/commands/update · Обновление
 updateonstart="on"
-## Backup | https://docs.linuxgsm.com/commands/backup
+## Backup | https://docs.linuxgsm.com/commands/backup · Резервные копии
 maxbackups="4"
 maxbackupdays="30"
 stoponbackup="on"
-## Logging | https://docs.linuxgsm.com/features/logging
+## Logging | https://docs.linuxgsm.com/features/logging · Журналы
 consolelogging="on"
 logdays="7"
-## Monitor | https://docs.linuxgsm.com/commands/monitor
+## Monitor | https://docs.linuxgsm.com/commands/monitor · Проверка работы (monitor)
 querydelay="22"
-## ANSI Colors
+## ANSI Colors · Цвета ANSI
 ansi="on"
-## Stop Mode | https://docs.linuxgsm.com/features/stop-mode
-# 2 = CTRL+c (Rust saves the world on exit)
+## Stop Mode | https://docs.linuxgsm.com/features/stop-mode · Способ остановки
+# EN: 2 = CTRL+c (Rust saves the world on exit)
+# RU: 2 = CTRL+c (при выходе Rust сохраняет мир)
 stopmode="2"
-## Query mode: 1 = session only
+## Query mode: 1 = session only · Режим запросов: 1 = только сессия
 querymode="1"
 querytype="protocol-valve"

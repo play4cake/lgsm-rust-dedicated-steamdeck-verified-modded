@@ -1,6 +1,9 @@
-# Rust dedicated server (LinuxGSM) as a Podman Quadlet unit.
-# setup.sh --podman renders this file with your .env values and installs it to
-# /etc/containers/systemd/. Or copy it by hand and replace the @VALUES@.
+# EN: Rust dedicated server (LinuxGSM) as a Podman Quadlet unit.
+#   setup.sh --podman renders this file with your .env values and installs it to
+#   /etc/containers/systemd/. Or copy it by hand and replace the @VALUES@.
+# RU: Выделенный сервер Rust (LinuxGSM) как юнит Podman Quadlet.
+#   setup.sh --podman подставляет в этот файл ваши значения из .env и ставит его в
+#   /etc/containers/systemd/. Можно и скопировать вручную, заменив @VALUES@.
 [Unit]
 Description=LinuxGSM Rust dedicated server
 Wants=network-online.target
@@ -16,8 +19,10 @@ PublishPort=@QUERY_PORT@:@QUERY_PORT@/udp
 PublishPort=@RCON_PORT@:@RCON_PORT@/tcp
 PublishPort=@APP_PORT@:@APP_PORT@/tcp
 Volume=@DATA_DIR@:/data:Z
-# The image's own healthcheck can hang on the Steam query.
-# This one only checks that RustDedicated is running and is not a zombie.
+# EN: The image's own healthcheck can hang on the Steam query.
+#   This one only checks that RustDedicated is running and is not a zombie.
+# RU: Встроенная в образ проверка может зависнуть на запросе Steam.
+#   Эта проверяет только то, что RustDedicated запущен и это не зомби.
 HealthCmd=pgrep -f '[R]ustDedicated' | xargs -r ps -o stat= -p | grep -qv Z
 HealthInterval=90s
 HealthTimeout=10s
@@ -28,7 +33,8 @@ StopTimeout=120
 
 [Service]
 Restart=always
-# first start downloads about 10 GB before the server is healthy
+# EN: first start downloads about 10 GB before the server is healthy
+# RU: при первом запуске скачивается около 10 ГБ, и только потом сервер становится healthy
 TimeoutStartSec=3600
 
 [Install]

@@ -1,15 +1,26 @@
 #!/usr/bin/env bash
-# Prepares the data folder for the LinuxGSM Rust container:
-#   - renders config-lgsm/rustserver/rustserver.cfg from config/rustserver.cfg.template and .env
-#   - copies server.cfg and the Oxide plugins/configs into serverfiles/
-#   - with --podman also installs the Quadlet unit to /etc/containers/systemd/
+# EN: Prepares the data folder for the LinuxGSM Rust container:
+#     - renders config-lgsm/rustserver/rustserver.cfg from config/rustserver.cfg.template and .env
+#     - copies server.cfg and the Oxide plugins/configs into serverfiles/
+#     - with --podman also installs the Quadlet unit to /etc/containers/systemd/
 #
-# Usage:
-#   ./setup.sh               prepare data/ (run as root, or files will not be owned by uid 1000)
-#   ./setup.sh --podman      same + install the Podman Quadlet unit (root)
-#   ./setup.sh --dry-run     only print what would be done
-#   ./setup.sh --force       overwrite server.cfg and Oxide files that already exist
-#   ./setup.sh --env FILE    use another env file (default: .env)
+#   Usage:
+#     ./setup.sh               prepare data/ (run as root, or files will not be owned by uid 1000)
+#     ./setup.sh --podman      same + install the Podman Quadlet unit (root)
+#     ./setup.sh --dry-run     only print what would be done
+#     ./setup.sh --force       overwrite server.cfg and Oxide files that already exist
+#     ./setup.sh --env FILE    use another env file (default: .env)
+# RU: Готовит папку данных для контейнера LinuxGSM с Rust:
+#     - создаёт config-lgsm/rustserver/rustserver.cfg из config/rustserver.cfg.template и .env
+#     - копирует server.cfg, плагины и конфиги Oxide в serverfiles/
+#     - с --podman ещё и ставит юнит Quadlet в /etc/containers/systemd/
+#
+#   Запуск:
+#     ./setup.sh               подготовить data/ (от root, иначе владельцем файлов не будет uid 1000)
+#     ./setup.sh --podman      то же + установить юнит Podman Quadlet (от root)
+#     ./setup.sh --dry-run     только показать, что будет сделано
+#     ./setup.sh --force       перезаписать уже существующие server.cfg и файлы Oxide
+#     ./setup.sh --env FILE    взять другой файл настроек (по умолчанию .env)
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -24,7 +35,10 @@ while [[ $# -gt 0 ]]; do
     --podman) PODMAN=1 ;;
     --force) FORCE=1 ;;
     --env) ENV_FILE="$2"; shift ;;
-    -h|--help) sed -n '2,13p' "$0"; exit 0 ;;
+    -h|--help)
+      case ${LC_ALL:-${LC_MESSAGES:-${LANG:-}}} in ru*) l=RU ;; *) l=EN ;; esac
+      awk -v l="$l:" 'NR > 1 && !/^#/ {exit} /^# (EN|RU): / {on = $2 == l; sub(/(EN|RU): /, "")} on {sub(/^# ?/, ""); print}' "$0"
+      exit 0 ;;
     *) echo "Unknown option: $1" >&2; exit 2 ;;
   esac
   shift
@@ -44,7 +58,8 @@ VARS=(CONTAINER_NAME IMAGE TZ SERVER_NAME RCON_PASSWORD SERVER_IP DISPLAY_IP GAM
       RCON_PORT APP_PORT GAMEMODE SERVER_LEVEL SEED SALT WORLD_SIZE MAX_PLAYERS SAVE_INTERVAL
       TICKRATE FPS TAGS EAC SECURE ANTIHACK ENCRYPTION PVE DESPAWN HACKABLE_CRATE_SECONDS)
 
-# Every value ends up inside "double quotes" of a bash-style LinuxGSM config.
+# EN: Every value ends up inside "double quotes" of a bash-style LinuxGSM config.
+# RU: Каждое значение попадает в "двойные кавычки" конфига LinuxGSM с синтаксисом bash.
 for v in "${VARS[@]}"; do
   [[ -v ${v} ]] || die "${v} is missing in ${ENV_FILE}"
   case "${!v}" in *'"'*|*'`'*|*'$'*|*'\'*) die "${v} must not contain \" \` \$ or \\" ;; esac
@@ -52,18 +67,21 @@ done
 [[ "${RCON_PASSWORD}" != "change-me-please" ]] || echo "WARNING: RCON_PASSWORD is still the default. Change it in ${ENV_FILE}."
 [[ ${#RCON_PASSWORD} -ge 8 ]] || echo "WARNING: RCON_PASSWORD is shorter than 8 characters."
 
-# Data folder: relative paths are relative to this repo.
+# EN: Data folder: relative paths are relative to this repo.
+# RU: Папка данных: относительные пути считаются от этого репозитория.
 DATA_DIR="${DATA_DIR:-./data}"
 [[ "${DATA_DIR}" = /* ]] || DATA_DIR="${HERE}/${DATA_DIR#./}"
 
-render() {  # render <template> -> stdout, replaces @VAR@ with values from .env
+# EN: render <template> -> stdout, replaces @VAR@ with values from .env
+# RU: render <шаблон> -> stdout, заменяет @VAR@ значениями из .env
+render() {
   local text
   text="$(<"$1")"
   for v in "${VARS[@]}" DATA_DIR; do text="${text//@${v}@/${!v}}"; done
   printf '%s\n' "${text}"
 }
 
-put() {  # put <src> <dst>: copy unless dst exists (or --force)
+put() {  # put <src> <dst>: copy unless dst exists (or --force) · put <src> <dst>: копировать, если dst ещё нет (или с --force)
   if [[ -e "$2" && ${FORCE} == 0 ]]; then
     echo "    keep $2 (exists, use --force to overwrite)"
   else
