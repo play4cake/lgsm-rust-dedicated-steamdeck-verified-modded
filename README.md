@@ -3,12 +3,14 @@
 <p align="center"><a href="#english">🇬🇧 English</a> · <a href="#russian">🇷🇺 Русский</a></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/LinuxGSM-rustserver-e8893f" alt="LinuxGSM">
-  <img src="https://img.shields.io/badge/Docker-compose-2496ED?logo=docker&logoColor=white" alt="Docker">
-  <img src="https://img.shields.io/badge/Podman-Quadlet-892CA0?logo=podman&logoColor=white" alt="Podman">
-  <img src="https://img.shields.io/badge/Oxide-22_plugins-6b8e23" alt="Oxide plugins">
-  <img src="https://img.shields.io/badge/Steam_Deck-friendly-1a9fff?logo=steamdeck&logoColor=white" alt="Steam Deck">
-  <img src="https://img.shields.io/badge/license-MIT-lightgrey" alt="MIT">
+  <a href="https://github.com/play4cake/lgsm-rust-dedicated-steamdeck-verified-modded/releases"><img src="https://img.shields.io/github/v/release/play4cake/lgsm-rust-dedicated-steamdeck-verified-modded?style=flat-square&amp;color=7cc4ff&amp;labelColor=231b4a" alt="Release"></a>
+  <a href="https://github.com/play4cake/lgsm-rust-dedicated-steamdeck-verified-modded/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/play4cake/lgsm-rust-dedicated-steamdeck-verified-modded/ci.yml?branch=main&amp;label=CI&amp;style=flat-square&amp;labelColor=231b4a" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/play4cake/lgsm-rust-dedicated-steamdeck-verified-modded?style=flat-square&amp;color=a99be0&amp;labelColor=231b4a" alt="License: MIT"></a>
+  <img src="https://img.shields.io/badge/LinuxGSM-rustserver-e8893f?style=flat-square&amp;labelColor=231b4a" alt="LinuxGSM">
+  <img src="https://img.shields.io/badge/Docker-compose-2496ED?logo=docker&amp;logoColor=white&amp;style=flat-square&amp;labelColor=231b4a" alt="Docker">
+  <img src="https://img.shields.io/badge/Podman-Quadlet-892CA0?logo=podman&amp;logoColor=white&amp;style=flat-square&amp;labelColor=231b4a" alt="Podman">
+  <img src="https://img.shields.io/badge/Oxide-22_plugins-6b8e23?style=flat-square&amp;labelColor=231b4a" alt="Oxide plugins">
+  <img src="https://img.shields.io/badge/Steam_Deck-friendly-1a9fff?logo=steamdeck&amp;logoColor=white&amp;style=flat-square&amp;labelColor=231b4a" alt="Steam Deck">
 </p>
 
 <p align="center">
