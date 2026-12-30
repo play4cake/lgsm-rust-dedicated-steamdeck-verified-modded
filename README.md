@@ -96,11 +96,15 @@ Full list with authors and links: [oxide/plugins/README.md](oxide/plugins/README
 git clone https://github.com/play4cake/lgsm-rust-dedicated-steamdeck-verified-modded.git
 cd lgsm-rust-dedicated-steamdeck-verified-modded
 cp .env.example .env
-nano .env                  # set SERVER_NAME and RCON_PASSWORD
-sudo ./setup.sh            # prepares ./data
+nano .env
+sudo ./setup.sh
 docker compose up -d
-docker compose logs -f     # first start downloads ~10 GB, give it time
+docker compose logs -f
 ```
+
+- In `.env` set `SERVER_NAME` and `RCON_PASSWORD`.
+- `setup.sh` prepares `./data`.
+- `docker compose logs -f` shows the log. The first start downloads about 10 GB, give it time.
 
 Then install Oxide once, see [Plugins](#en-plugins).
 
@@ -113,11 +117,14 @@ Then install Oxide once, see [Plugins](#en-plugins).
 git clone https://github.com/play4cake/lgsm-rust-dedicated-steamdeck-verified-modded.git /opt/lgsm-rust
 cd /opt/lgsm-rust
 cp .env.example .env
-nano .env                  # set SERVER_NAME, RCON_PASSWORD, DATA_DIR=/opt/lgsm-rust/data
-sudo ./setup.sh --podman   # prepares data and installs the Quadlet unit
+nano .env
+sudo ./setup.sh --podman
 sudo systemctl start lgsm-rust
 journalctl -u lgsm-rust -f
 ```
+
+- In `.env` set `SERVER_NAME`, `RCON_PASSWORD` and `DATA_DIR=/opt/lgsm-rust/data`.
+- `setup.sh --podman` prepares the data folder and installs the Quadlet unit.
 
 The unit starts on boot by itself. To keep the image fresh, turn on `podman-auto-update.timer`.
 
@@ -128,11 +135,11 @@ The unit starts on boot by itself. To keep the image fresh, turn on `podman-auto
 
 `podman compose up -d` works with the same `compose.yaml` (Podman needs `podman-compose` or the Docker compose plugin for that).
 
-No compose at all? This is the same container in one command. `.env` and `setup.sh` stay as they are, and the first line loads `.env` into your shell:
+No compose at all? This is the same container in one command. `.env` and `setup.sh` stay as they are:
 
 ```bash
-sudo ./setup.sh            # prepares ./data, as above
-set -a; . ./.env; set +a      # the same .env as for compose
+sudo ./setup.sh
+set -a; . ./.env; set +a
 docker run -d --name "${CONTAINER_NAME:-lgsm-rust}" --restart unless-stopped \
   -e TZ="${TZ:-Etc/UTC}" \
   -p "${GAME_PORT:-28015}:${GAME_PORT:-28015}/udp" -p "${QUERY_PORT:-28017}:${QUERY_PORT:-28017}/udp" \
@@ -143,6 +150,9 @@ docker run -d --name "${CONTAINER_NAME:-lgsm-rust}" --restart unless-stopped \
   --stop-timeout 120 \
   "${IMAGE:-docker.io/gameservermanagers/gameserver:rust}"
 ```
+
+- `setup.sh` prepares `./data`, as above.
+- `set -a; . ./.env; set +a` loads the same `.env` that compose uses into your shell.
 
 Then install Oxide once, see [Plugins](#en-plugins).
 
@@ -182,11 +192,11 @@ Other Rust settings (description, radio stations, idle kick) are in
 The plugins run on [Oxide (uMod)](https://umod.org). Install it once after the first start:
 
 ```bash
-docker exec -it -u linuxgsm lgsm-rust ./rustserver mods-install    # pick: rustoxide
+docker exec -it -u linuxgsm lgsm-rust ./rustserver mods-install
 docker restart lgsm-rust
 ```
 
-With Podman, use `podman exec` and `systemctl restart lgsm-rust`.
+In the list pick `rustoxide`. With Podman, use `sudo podman exec` and `sudo systemctl restart lgsm-rust`.
 
 What players see:
 
@@ -205,7 +215,8 @@ Where things are:
 `setup.sh` does not overwrite plugin files you already have. Use `--force` to reset them to the repo versions.
 
 Raidable Bases, Bradley Tiers and a few small plugins are **not** in the repo: they are paid or the license
-is not clear. Our configs for them are included, so just drop the `.cs` file in.
+is not clear. Our configs for Raidable Bases, Food Grill and Mount Logger are included, so for these three just drop
+the `.cs` file in.
 
 > 🔎 **Privacy:** Welcomer looks up the country of a player who joins: it sends the player's IP address to
 > `ip-api.com` over plain HTTP. If you do not want that, delete `Welcomer.cs` from `data/serverfiles/oxide/plugins/`
@@ -312,11 +323,15 @@ Our own files are under the [MIT license](LICENSE). Third-party files: [THIRD-PA
 git clone https://github.com/play4cake/lgsm-rust-dedicated-steamdeck-verified-modded.git
 cd lgsm-rust-dedicated-steamdeck-verified-modded
 cp .env.example .env
-nano .env                  # впишите SERVER_NAME и RCON_PASSWORD
-sudo ./setup.sh            # подготовит папку ./data
+nano .env
+sudo ./setup.sh
 docker compose up -d
-docker compose logs -f     # первый запуск качает ~10 ГБ, подождите
+docker compose logs -f
 ```
+
+- В `.env` впишите `SERVER_NAME` и `RCON_PASSWORD`.
+- `setup.sh` готовит `./data`.
+- `docker compose logs -f` показывает лог. При первом запуске скачивается около 10 ГБ, подождите.
 
 Потом один раз поставьте Oxide, см. [Плагины](#ru-plugins).
 
@@ -329,11 +344,14 @@ docker compose logs -f     # первый запуск качает ~10 ГБ, п
 git clone https://github.com/play4cake/lgsm-rust-dedicated-steamdeck-verified-modded.git /opt/lgsm-rust
 cd /opt/lgsm-rust
 cp .env.example .env
-nano .env                  # SERVER_NAME, RCON_PASSWORD, DATA_DIR=/opt/lgsm-rust/data
-sudo ./setup.sh --podman   # подготовит данные и поставит юнит Quadlet
+nano .env
+sudo ./setup.sh --podman
 sudo systemctl start lgsm-rust
 journalctl -u lgsm-rust -f
 ```
+
+- В `.env` впишите `SERVER_NAME`, `RCON_PASSWORD` и `DATA_DIR=/opt/lgsm-rust/data`.
+- `setup.sh --podman` готовит папку данных и ставит юнит Quadlet.
 
 Юнит сам запускается при загрузке. Чтобы образ обновлялся, включите `podman-auto-update.timer`.
 
@@ -344,11 +362,11 @@ journalctl -u lgsm-rust -f
 
 `podman compose up -d` работает с тем же `compose.yaml` (Podman'у для этого нужен `podman-compose` или плагин Docker compose).
 
-Совсем без compose? Это тот же контейнер одной командой. `.env` и `setup.sh` остаются как есть, а первая строка загружает `.env` в вашу оболочку:
+Совсем без compose? Это тот же контейнер одной командой. `.env` и `setup.sh` остаются как есть:
 
 ```bash
-sudo ./setup.sh            # подготовит ./data, как выше
-set -a; . ./.env; set +a      # тот же .env, что и для compose
+sudo ./setup.sh
+set -a; . ./.env; set +a
 docker run -d --name "${CONTAINER_NAME:-lgsm-rust}" --restart unless-stopped \
   -e TZ="${TZ:-Etc/UTC}" \
   -p "${GAME_PORT:-28015}:${GAME_PORT:-28015}/udp" -p "${QUERY_PORT:-28017}:${QUERY_PORT:-28017}/udp" \
@@ -359,6 +377,9 @@ docker run -d --name "${CONTAINER_NAME:-lgsm-rust}" --restart unless-stopped \
   --stop-timeout 120 \
   "${IMAGE:-docker.io/gameservermanagers/gameserver:rust}"
 ```
+
+- `setup.sh` готовит `./data`, как выше.
+- `set -a; . ./.env; set +a` загружает в вашу оболочку тот же `.env`, что и для compose.
 
 Потом один раз поставьте Oxide, см. [Плагины](#ru-plugins).
 
@@ -398,11 +419,11 @@ docker run -d --name "${CONTAINER_NAME:-lgsm-rust}" --restart unless-stopped \
 Плагины работают на [Oxide (uMod)](https://umod.org). Поставьте его один раз после первого запуска:
 
 ```bash
-docker exec -it -u linuxgsm lgsm-rust ./rustserver mods-install    # выберите: rustoxide
+docker exec -it -u linuxgsm lgsm-rust ./rustserver mods-install
 docker restart lgsm-rust
 ```
 
-В Podman то же самое через `podman exec` и `systemctl restart lgsm-rust`.
+В списке выберите `rustoxide`. В Podman то же самое через `sudo podman exec` и `sudo systemctl restart lgsm-rust`.
 
 Что видят игроки:
 
@@ -421,7 +442,8 @@ docker restart lgsm-rust
 `setup.sh` не перезаписывает файлы плагинов, которые уже есть. С `--force` вернёт их к версии из репозитория.
 
 Raidable Bases, Bradley Tiers и пара мелких плагинов в репозиторий **не** входят: они платные или у них
-непонятная лицензия. Наши конфиги для них есть, так что достаточно положить файл `.cs`.
+непонятная лицензия. Для Raidable Bases, Food Grill и Mount Logger есть наши конфиги, так что для этих трёх достаточно
+положить файл `.cs`.
 
 > 🔎 **Приватность:** Welcomer узнаёт страну игрока при входе: отправляет его IP-адрес на `ip-api.com` по обычному
 > HTTP. Если это не нужно, удалите `Welcomer.cs` из `data/serverfiles/oxide/plugins/` и не возвращайте его
@@ -431,7 +453,7 @@ Raidable Bases, Bradley Tiers и пара мелких плагинов в ре�
 ## 🔄 Обновления и вайпы
 
 - 🆕 **Rust** обновляется сам при каждом запуске контейнера (`updateonstart="on"`).
-  Вышел ежемесячный форс-вайп? Просто перезапустите контейнер.
+  Ежемесячный форс-вайп? Просто перезапустите контейнер, когда выйдет обновление Rust.
 - 🧩 **Oxide** после обновления Rust не работает, пока его тоже не обновить:
   `docker exec -u linuxgsm lgsm-rust ./rustserver mods-update`, потом перезапуск.
 - 🗺️ **Вайп карты:** остановите сервер, удалите `data/serverfiles/server/rustserver/*.map` и `*.sav*`, запустите снова.
